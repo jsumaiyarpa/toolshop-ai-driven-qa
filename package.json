@@ -1,0 +1,20 @@
+{
+  "name": "toolshop-ai-driven-qa",
+  "version": "1.0.0",
+  "description": "AI-driven Quality Assurance project for the Toolshop e-commerce application",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jsumaiyarpa/toolshop-ai-driven-qa.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/jsumaiyarpa/toolshop-ai-driven-qa/issues"
+  },
+  "homepage": "https://github.com/jsumaiyarpa/toolshop-ai-driven-qa#readme"
+}
