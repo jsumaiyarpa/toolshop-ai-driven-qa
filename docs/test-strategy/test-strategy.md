@@ -114,7 +114,7 @@ This document defines the overall testing approach for the Toolshop web applicat
 
 | Regression Testing | Ensure changes do not break existing functionality |
 
-| Compatibility Testing | Check application behavior across supported browsers |
+| Compatibility Testing | Verify behavior in the current Chrome baseline and additional supported browsers when included in the test environment |
 
 | Usability Testing | Identify confusing or inconsistent user interactions |
 
@@ -136,7 +136,7 @@ Manual exploratory testing will be performed using the Toolshop web application.
 
 
 
-The OpenAPI specification will be used to understand available endpoints, HTTP methods, parameters, request bodies, and response structures. API requests will be tested using an API testing tool.
+The official OpenAPI specification will be used to understand available endpoints, HTTP methods, parameters, request bodies, and response structures. Postman will support manual API exploration and validation. Playwright APIRequestContext will be used for automated API tests, consistent with ADR-001.
 
 
 
@@ -144,9 +144,17 @@ The OpenAPI specification will be used to understand available endpoints, HTTP m
 
 
 
-Selected high-priority user workflows and API scenarios will be automated where feasible. Automation will focus on repeatable and regression-prone functionality.
+Selected high-priority UI workflows and API scenarios will be automated using Playwright with JavaScript. Playwright browser automation will cover repeatable UI workflows, while APIRequestContext will cover automated REST API validation. Automation will focus on repeatable and regression-prone functionality.
 
 
+
+### Accessibility Testing
+
+Selected UI workflows will be checked using axe-core to identify detectable accessibility issues. Automated accessibility checks supplement, but do not replace, manual accessibility evaluation.
+
+### CI Execution
+
+GitHub Actions will be used to run configured automated checks in CI when the workflow is available. Execution results must be recorded from actual workflow runs.
 
 ### AI-Assisted QA
 
@@ -178,9 +186,11 @@ AI tools will support requirements analysis, test scenario generation, test case
 
 | Version Control | Git and GitHub |
 
-| API Testing | Postman |
+| API Testing | Postman for manual exploration; Playwright APIRequestContext for automation |
 
 | UI Automation | Playwright |
+| Accessibility Testing | axe-core |
+| CI/CD | GitHub Actions |
 
 | Programming Language | JavaScript |
 
@@ -203,6 +213,8 @@ AI tools will support requirements analysis, test scenario generation, test case
 \- Maintain test data consistency across repeated test executions.
 
 \- Do not expose credentials or sensitive information in public reports.
+
+\- Store test credentials in environment variables or approved repository secrets; never commit credentials or .env files.
 
 
 
@@ -231,6 +243,8 @@ AI tools will support requirements analysis, test scenario generation, test case
 \- Critical defects have been reported.
 
 \- Test evidence is organized.
+
+\- Actual execution results, including Pass, Fail, and Blocked statuses, are recorded without inventing or assuming outcomes.
 
 \- API and UI test results are documented.
 
@@ -333,5 +347,4 @@ Defects will be categorized by severity:
 
 
 This strategy serves as the baseline testing approach for the Toolshop AI-Driven QA project. It may be updated as testing progresses and additional requirements or risks are identified.
-
 
