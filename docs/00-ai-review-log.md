@@ -1,26 +1,109 @@
+\# AI Review Log
 
-# AI Review Log
 
-## Purpose
+
+\## Purpose
+
+
+
 This document records independent reviews of AI-generated project artifacts.
+
+
 
 The purpose is to identify incorrect assumptions, omissions, ambiguity, technical inaccuracies, and other quality issues.
 
-## Review Records
+
+
+\## Review Records
+
+
 
 | Review ID | Artifact | Finding ID | AI Output / Issue | Severity | Decision | Correction | Verification Status |
+
 |---|---|---|---|---|---|---|---|
 
-## Review Principles
-1. Review AI-generated content independently.
-2. Identify specific issues rather than making vague comments.
-3. Classify findings by severity.
-4. Record whether each finding was accepted or rejected.
-5. Explain why rejected suggestions were not used.
-6. Verify corrected artifacts before marking findings closed.
+| SRS-R1 | SRS v1.0 | SRS-R1-01 | Navigation destinations were not sufficiently specific. | Medium | Changed | Clarify observed navigation items and their destinations. | Pending |
 
-## Review Summary
-- Total findings: 0
-- Accepted findings: 0
-- Rejected findings: 0
-- Pending findings: 0
+| SRS-R1 | SRS v1.0 | SRS-R1-02 | Homepage and catalogue search have similar criteria. | Medium | Rejected | Retain both because they represent separate search entry points. | Closed - No change |
+
+| SRS-R1 | SRS v1.0 | SRS-R1-04 | Available filtering and sorting options need live verification. | Medium | Rejected | Retain current wording; verify actual options during A7. | Closed - Deferred to A7 |
+
+| SRS-R1 | SRS v1.0 | SRS-R1-05 | Guest and authenticated cart behaviour was not distinguished. | High | Accepted | Specify expected cart behaviour separately for guest and authenticated users. | Pending |
+
+| SRS-R1 | SRS v1.0 | SRS-R1-06 | Guest favourite behaviour was not specified. | Medium | Rejected | Retain the requirement and use OQ-03 for unresolved guest behaviour. | Closed - No change |
+
+| SRS-R1 | SRS v1.0 | SRS-R1-07 | Cart calculation and quantity validation criteria were vague. | High | Changed | Clarify criteria using documented business rules and verified quantity limits. | Pending |
+
+| SRS-R1 | SRS v1.0 | SRS-R1-08 | UI registration fields and API-required fields were not distinguished. | High | Changed | Separate observed UI fields from API contract requirements. | Pending |
+
+| SRS-R1 | SRS v1.0 | SRS-R1-12 | Checkout stage outcomes were insufficiently specific. | High | Accepted | Define observable outcomes for checkout stages using application evidence and API contracts. | Pending |
+
+| SRS-R1 | SRS v1.0 | SRS-R1-14 | Administrative capabilities lacked sufficient verification evidence. | High | Changed | Mark unverified administrative capabilities for live verification. | Pending |
+
+| SRS-R1 | SRS v1.0 | SRS-R1-15 | The relationship between UI order management and API invoice resources was unclear. | High | Changed | Clarify the mapping between observed UI terminology and documented API resources. | Pending |
+
+| SRS-R1 | SRS v1.0 | SRS-R1-16 | Administrator shopping and checkout support was not confirmed. | High | Accepted | Keep the behaviour subject to verification and avoid presenting it as confirmed. | Pending |
+
+| SRS-R1 | SRS v1.0 | SRS-R1-19 | Registration field constraints were not repeated in the API requirement. | Medium | Rejected | Retain the schema reference; avoid unnecessary duplication of OpenAPI constraints. | Closed - No change |
+
+| SRS-R1 | SRS v1.0 | SRS-R1-20 | Token response fields were not individually listed. | Low | Rejected | Retain the TokenResponse schema reference. | Closed - No change |
+
+| SRS-R1 | SRS v1.0 | SRS-R1-22 | Pagination response fields were not individually listed. | Medium | Rejected | Retain the documented paginated response schema reference. | Closed - No change |
+
+| SRS-R1 | SRS v1.0 | SRS-R1-23 | Product filtering parameters were not explicitly listed. | High | Accepted | Specify documented filtering parameters for GET and QUERY operations. | Pending |
+
+| SRS-R1 | SRS v1.0 | SRS-R1-25 | Cart operations lacked operation-specific expected outcomes. | High | Changed | Clarify expected outcomes for cart creation, addition, retrieval, quantity update, item removal, and cart deletion. | Pending |
+
+| SRS-R1 | SRS v1.0 | SRS-R1-27 | Guest invoice required fields were not sufficiently specific. | High | Accepted | Specify documented required billing, payment, cart, and guest identity fields. | Pending |
+
+| SRS-R1 | SRS v1.0 | SRS-R1-29 | Additional HTTP response status codes were suggested for product retrieval. | Low | Rejected | Retain existing positive and negative response criteria; use the OpenAPI contract during test design. | Closed - No change |
+
+| SRS-R1 | SRS v1.0 | SRS-R1-30 | Product CRUD contract details were too generic. | High | Changed | Clarify request, response, and authorization expectations for each documented operation. | Pending |
+
+| SRS-R1 | SRS v1.0 | SRS-R1-33 | Three consecutive test runs were used as an application reliability target. | High | Accepted | Separate the project test exit criterion from the application's reliability requirement. | Pending |
+
+| SRS-R1 | SRS v1.0 | SRS-R1-35 | Role-specific authorization rules were not sufficiently defined. | High | Accepted | Clarify expected permissions for customer and administrator roles using verified evidence. | Pending |
+
+| SRS-R1 | SRS v1.0 | SRS-R1-36 | Application data protection and QA credential-handling rules were mixed. | Medium | Changed | Separate application security expectations from project-level test data handling rules. | Pending |
+
+| SRS-R1 | SRS v1.0 | SRS-R1-42 | Data consistency and user isolation were combined in a broad requirement. | Medium | Accepted | Define separate measurable criteria for shopping data consistency and user data isolation. | Pending |
+
+| SRS-R1 | SRS v1.0 | SRS-R1-43 | Administrator workflow support was assumed without complete permission evidence. | High | Changed | Retain as an assumption until administrative capabilities and permissions are verified. | Pending |
+
+| SRS-R1 | SRS v1.0 | SRS-R1-45 | Proposed NFR thresholds were flagged as unapproved. | Low | Rejected | Retain the existing provisional-target note and approval requirement. | Closed - No change |
+
+| SRS-R1 | SRS v1.0 | SRS-R1-48 | Evidence sources were not directly mapped to individual requirements. | Medium | Accepted | Add relevant evidence IDs or screenshot references to applicable requirements. | Pending |
+
+
+
+\## Review Principles
+
+
+
+1\. Review AI-generated content independently.
+
+2\. Identify specific issues rather than making vague comments.
+
+3\. Classify findings by severity.
+
+4\. Record whether each finding was accepted, changed, or rejected.
+
+5\. Explain why rejected suggestions were not used.
+
+6\. Verify corrected artifacts before marking findings closed.
+
+
+
+\## Review Summary
+
+
+
+- Total findings: 26
+
+- Accepted findings: 9
+
+- Changed findings: 9
+
+- Rejected findings: 8
+
+- Pending verification: 18
