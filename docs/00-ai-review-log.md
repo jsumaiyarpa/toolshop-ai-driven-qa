@@ -1,4 +1,4 @@
-\# AI Review Log
+﻿\# AI Review Log
 
 
 
@@ -76,6 +76,9 @@ The purpose is to identify incorrect assumptions, omissions, ambiguity, technica
 
 
 
+| B1-R1 | Test Plan | B1-R1-01 | P1 exit criteria do not explicitly state end-to-end traceability through acceptance scenarios, test cases, automation, and execution status. | Medium | Accepted | Defer the explicit end-to-end P1 traceability check to the final project traceability review. No test plan change at this stage. | Pending - Final project review |
+| B1-R1 | Test Plan | B1-R1-02 | Schedule phases do not include estimated durations. | Low | Rejected | No approved project timeline is available. Adding estimated durations now would introduce unsupported dates or estimates. | Closed - No change |
+| B1-R1 | Test Plan | B1-R1-03 | Risk table does not include likelihood scoring. | Low | Rejected | B1 requires risks and mitigations. Impact × likelihood scoring is covered by the A10 QA strategy requirement. | Closed - No change |
 \## Review Principles
 
 
@@ -98,12 +101,12 @@ The purpose is to identify incorrect assumptions, omissions, ambiguity, technica
 
 
 
-- Total findings: 26
+- Total findings: 29
 
-- Accepted findings: 9
+- Accepted findings: 10
 
 - Changed findings: 9
 
-- Rejected findings: 8
+- Rejected findings: 10
 
-- Pending verification: 18
+- Pending verification: 19

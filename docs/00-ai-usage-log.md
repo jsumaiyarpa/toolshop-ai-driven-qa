@@ -1,4 +1,4 @@
-# AI Usage Log
+﻿# AI Usage Log
 
 ## Project Information
 
@@ -19,6 +19,7 @@ This document records significant AI-assisted activities throughout the assignme
 | ------ | ---- | --------------- | ------------------------ | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | -------------------- |
 | AI-001 | A1 | ChatGPT / GPT-6 | N/A (initial setup discussion) | Repository structure, AI usage rules, reviewer guidance, and configuration suggestions | Reviewed AGENTS.md, reviewer instructions, .gitignore, and .env.example. Updated environment placeholders and verified ignore rules. | Approximately 1 hour |
 
+| AI-002 | B1 | ChatGPT / GPT-6 | N/A (interactive B1 review) | Test plan review against B1 assignment requirements and identification of review findings | Reviewed all 20 test plan sections. Recorded one accepted finding deferred to final traceability review and two rejected suggestions with reasons in the AI review log. | Approximately 30 minutes |
 ## Recording Guidelines
 
 1. Record each significant AI-assisted activity.
