@@ -809,7 +809,7 @@ This section defines API requirements based on the Toolshop OpenAPI specificatio
   2. Check accessible names for important interactive controls.
   3. Check relevant image alternative text.
   4. Record accessibility violations and their severity.
-  5. Proposed target: no critical or serious automated accessibility violations on selected smoke-test pages; `[verify]`.
+  5. Target: zero critical or serious automated accessibility violations on selected smoke-test pages.
 
 ### 6.5 Compatibility
 
@@ -920,4 +920,3 @@ The requirements in this document are initially derived from the following proje
 |---|---|---|
 | 1.0 | 28 December 2026 | Initial SRS draft based on available feature inventory, OpenAPI specification, and DevTools evidence. |
 | 1.1 | 28 December 2026 | Revised functional, API, and non-functional requirements following independent review SRS-R1. |
-
