@@ -33,3 +33,5 @@ This document records significant AI-assisted activities throughout the assignme
 ## Verification Principle
 
 AI suggestions are treated as drafts. The project owner makes the final decisions and verifies all deliverables against the assignment requirements and actual application behavior.
+
+| AI-003 | B2 | ChatGPT / GPT-6 | docs/prompts/03-test-case-generation.md | Generated Gherkin acceptance scenarios covering all 66 P1/P2 SRS requirements across UI, API, and non-functional areas. | Reviewed requirement coverage, scenario-tag adjacency, scenario count, and API paths against docs/evidence/openapi.json. Verified 66/66 IDs, 129 scenarios, and matching API routes. Further independent content review remains necessary. | Approximately 1 hour |

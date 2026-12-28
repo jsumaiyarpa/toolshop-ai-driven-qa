@@ -79,6 +79,8 @@ The purpose is to identify incorrect assumptions, omissions, ambiguity, technica
 | B1-R1 | Test Plan | B1-R1-01 | P1 exit criteria do not explicitly state end-to-end traceability through acceptance scenarios, test cases, automation, and execution status. | Medium | Accepted | Defer the explicit end-to-end P1 traceability check to the final project traceability review. No test plan change at this stage. | Pending - Final project review |
 | B1-R1 | Test Plan | B1-R1-02 | Schedule phases do not include estimated durations. | Low | Rejected | No approved project timeline is available. Adding estimated durations now would introduce unsupported dates or estimates. | Closed - No change |
 | B1-R1 | Test Plan | B1-R1-03 | Risk table does not include likelihood scoring. | Low | Rejected | B1 requires risks and mitigations. Impact × likelihood scoring is covered by the A10 QA strategy requirement. | Closed - No change |
+| B2-R1 | Gherkin acceptance scenarios | B2-R1-01 | Guest favourites scenario title implied that guest access is restricted, although the behavior remains unresolved in OQ-03. | Medium | Changed | Renamed the scenario to 'Observe guest favourite behavior'. The steps record the observed authentication requirement and response without assuming the expected outcome. | Closed - Wording corrected and verified |
+
 \## Review Principles
 
 
@@ -101,11 +103,11 @@ The purpose is to identify incorrect assumptions, omissions, ambiguity, technica
 
 
 
-- Total findings: 29
+- Total findings: 30
 
 - Accepted findings: 10
 
-- Changed findings: 9
+- Changed findings: 10
 
 - Rejected findings: 10
 
