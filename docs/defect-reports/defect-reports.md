@@ -1,4 +1,4 @@
-﻿# Toolshop Defect Reports
+# Toolshop Defect Reports
 
 
 
@@ -55,6 +55,7 @@ This document records the initial defects identified during exploratory testing 
 | BUG-009 | Valid First Name Rejected During Registration | Registration | High | P1 | Reproduced |
 
 | BUG-010 | Incorrect User Dropdown Information and Contact Label | User Navigation | Medium | P2 | Reproduced |
+| BUG-011 | API Accepts Malformed Email During Customer Registration | Customer Registration API | High | P1 | Reproduced |
 
 
 
@@ -708,6 +709,60 @@ The user dropdown displays "User Data not found" instead of the logged-in user's
 
 
 
+
+### BUG-011: API Accepts Malformed Email During Customer Registration
+
+**Module:** Customer Registration API
+
+**User Role:** Guest / Unauthenticated Customer
+
+**Severity:** High
+
+**Priority:** P1
+
+**Status:** Reproduced (Automated API Test)
+
+**Related Test Case:** TC-027
+
+**Requirement:** API-01
+
+**Endpoint:** `POST /users/register`
+
+**Description:**
+
+The customer registration API accepts a malformed email address and successfully creates an account instead of rejecting the invalid input.
+
+**Preconditions:**
+
+- API endpoint is accessible.
+- A unique email value is used for each test execution.
+
+**Steps to Reproduce:**
+
+1. Send a POST request to `/users/register`.
+2. Provide valid first name, last name, and password.
+3. Use a malformed email value, such as `invalid-<unique-value>`.
+4. Submit the request.
+5. Observe the HTTP response status.
+
+**Expected Result:**
+
+The API should reject the malformed email address and return HTTP 422 Unprocessable Entity.
+
+**Actual Result:**
+
+The API accepts the malformed email address and returns HTTP 201 Created.
+
+**Evidence:**
+
+- Automated test: `tests/api/auth.spec.js`, TC-027.
+- Test execution result: Expected 422, received 201.
+- Playwright error context: `test-results/api-auth-TC-027-Reject-registration-with-malformed-email-api/error-context.md`
+
+**Verification Notes:**
+
+The behavior was reproduced using unique malformed email values across multiple test executions. The automated test correctly fails when the API returns HTTP 201 instead of the expected validation response.
+
 ## 4. Severity and Priority Definitions
 
 
@@ -770,7 +825,7 @@ The user dropdown displays "User Data not found" instead of the logged-in user's
 
 
 
-A total of ten potential defects were documented during exploratory testing of the Toolshop application. The findings cover navigation, product catalogue, product details, favorites, and customer registration.
+A total of eleven defects have been documented: ten initial exploratory UI findings and one additional API validation defect identified through automated testing. The findings cover navigation, product catalogue, product details, favorites, and customer registration.
 
 
 
