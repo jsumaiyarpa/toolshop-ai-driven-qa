@@ -4,7 +4,11 @@
   "description": "AI-driven Quality Assurance project for the Toolshop e-commerce application",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "playwright test",
+    "test:ui": "playwright test tests/ui",
+    "test:api": "playwright test tests/api",
+    "test:chromium": "playwright test --project=chromium",
+    "test:report": "playwright show-report"
   },
   "repository": {
     "type": "git",
@@ -16,5 +20,8 @@
   "bugs": {
     "url": "https://github.com/jsumaiyarpa/toolshop-ai-driven-qa/issues"
   },
-  "homepage": "https://github.com/jsumaiyarpa/toolshop-ai-driven-qa#readme"
+  "homepage": "https://github.com/jsumaiyarpa/toolshop-ai-driven-qa#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
 }
