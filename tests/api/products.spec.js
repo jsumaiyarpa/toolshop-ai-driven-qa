@@ -156,18 +156,37 @@ const { test: authTest } = require('../../src/fixtures/auth.fixture');
 
 // TC-107 | API-12 | P1
 authTest('TC-107: Update a product using the product API', async ({
+  request,
   authenticatedAdminApi,
 }) => {
-  const originalName = `QA Temporary Product ${Date.now()}`;
-  const updatedName = `QA Updated Product ${Date.now()}`;
+  const [categoriesRes, brandsRes, imagesRes] = await Promise.all([
+    request.get(`${API_BASE_URL}/categories`),
+    request.get(`${API_BASE_URL}/brands`),
+    request.get(`${API_BASE_URL}/images`),
+  ]);
+
+  const categories = categoriesRes.ok() ? await categoriesRes.json() : [];
+  const brands = brandsRes.ok() ? await brandsRes.json() : [];
+  const images = imagesRes.ok() ? await imagesRes.json() : [];
+
+  const categoryId =
+    categories[0]?.id || categories.data?.[0]?.id || '01MAZ3TH3G1MB4ZENENGZB3BHA';
+  const brandId =
+    brands[0]?.id || brands.data?.[0]?.id || '01MAZ3TGSXKYHN0PR6A1N27A56';
+  const imageId =
+    images[0]?.id || images.data?.[0]?.id || '01MAZ3TH441EK26VF3SK7CC1YM';
+
+  const stamp = Date.now();
+  const originalName = `QA Temporary Product ${stamp}`;
+  const updatedName = `QA Updated Product ${stamp}`;
 
   const productData = {
     name: originalName,
     description: 'Temporary product created for API-12 update testing.',
     price: 1.23,
-    category_id: '01MAZ3TH3G1MB4ZENENGZB3BHA',
-    brand_id: '01MAZ3TGSXKYHN0PR6A1N27A56',
-    product_image_id: '01MAZ3TH441EK26VF3SK7CC1YM',
+    category_id: categoryId,
+    brand_id: brandId,
+    product_image_id: imageId,
     is_location_offer: false,
     is_rental: false,
     co2_rating: 'A',
@@ -176,20 +195,22 @@ authTest('TC-107: Update a product using the product API', async ({
   let productId;
 
   try {
-    // Create a temporary product
     const createResponse = await authenticatedAdminApi.post(
       '/products',
       productData
     );
 
+    if (![200, 201].includes(createResponse.status())) {
+      const body = await createResponse.text();
+      console.error(`POST /products failed (${createResponse.status()}):`, body);
+    }
+
     expect([200, 201]).toContain(createResponse.status());
 
     const createdProduct = await createResponse.json();
     productId = createdProduct.id || createdProduct.product?.id;
-
     expect(productId).toBeTruthy();
 
-    // Update the temporary product
     const updateResponse = await authenticatedAdminApi.put(
       `/products/${productId}`,
       {
@@ -204,7 +225,6 @@ authTest('TC-107: Update a product using the product API', async ({
     const updateResult = await updateResponse.json();
     expect(updateResult.success).toBe(true);
 
-    // Retrieve and verify updated product
     const getResponse = await authenticatedAdminApi.get(
       `/products/${productId}`
     );
@@ -212,17 +232,14 @@ authTest('TC-107: Update a product using the product API', async ({
     expect(getResponse.status()).toBe(200);
 
     const updatedProduct = await getResponse.json();
-
     expect(updatedProduct.id).toBe(productId);
     expect(updatedProduct.name).toBe(updatedName);
     expect(updatedProduct.price).toBe(2.5);
   } finally {
-    // Always attempt to remove the temporary product
     if (productId) {
       const deleteResponse = await authenticatedAdminApi.delete(
         `/products/${productId}`
       );
-
       expect([200, 204]).toContain(deleteResponse.status());
     }
   }
