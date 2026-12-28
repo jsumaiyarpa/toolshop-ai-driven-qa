@@ -1,52 +1,76 @@
-﻿# Requirements Traceability Matrix (RTM)
+﻿# Requirements Traceability Notes
 
-| SRS ID | Priority | Test Case IDs | Automated Test (Update Path) | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| API-01 | P1 | TC-025, TC-026, TC-027 | tests/api/auth.spec.js | Mapped (verify run) |
-| API-02 | P1 | TC-032, TC-033 | tests/api/auth.spec.js | Mapped (verify run) |
-| API-03 | P1 | TC-034, TC-035 | tests/api/auth.spec.js | Mapped (verify run) |
-| API-04 | P1 | TC-099 | tests/api/auth.spec.js | Mapped (verify run) |
-| API-06 | P1 | TC-103 | tests/api/products.spec.js | Mapped (verify run) |
-| API-07 | P1 | TC-053, TC-054, TC-055, TC-056, TC-057, TC-058 | tests/api/products.spec.js | Mapped (verify run) |
-| API-08 | P1 | TC-065 | tests/api/products.spec.js | Mapped (verify run) |
-| API-09 | P1 | TC-086, TC-087 | tests/api/products.spec.js | Mapped (verify run) |
-| API-10 | P1 | TC-088, TC-089 | tests/api/products.spec.js | Mapped (verify run) |
-| API-11 | P1 | TC-105 | tests/api/products.spec.js | Mapped (verify run) |
-| API-12 | P1 | TC-107, TC-108 | tests/api/products.spec.js | Mapped (verify run) |
-| FR-01 | P1 | TC-001 | tests/ui/homepage.spec.js | Mapped (verify run) |
-| FR-02 | P1 | TC-003 | tests/ (verify mapping) | Pending |
-| FR-03 | P1 | TC-004 | tests/ (verify mapping) | Pending |
-| FR-04 | P1 | TC-007 | tests/ (verify mapping) | Pending |
-| FR-05 | P1 | TC-008 | tests/ (verify mapping) | Pending |
-| FR-08 | P1 | TC-040, TC-041 | tests/ (verify mapping) | Pending |
-| FR-10 | P1 | TC-011 | tests/ (verify mapping) | Pending |
-| FR-11 | P1 | TC-042 | tests/ (verify mapping) | Pending |
-| FR-12 | P1 | TC-043, TC-044, TC-045 | tests/ (verify mapping) | Pending |
-| FR-13 | P1 | TC-050 | tests/ (verify mapping) | Pending |
-| FR-15 | P1 | TC-052 | tests/ (verify mapping) | Pending |
-| FR-16 | P1 | TC-013 | tests/ (verify mapping) | Pending |
-| FR-17 | P1 | TC-014, TC-015 | tests/ (verify mapping) | Pending |
-| FR-18 | P1 | TC-016, TC-017, TC-018, TC-019, TC-020 | tests/ (verify mapping) | Pending |
-| FR-19 | P1 | TC-028 | tests/ (verify mapping) | Pending |
-| FR-20 | P1 | TC-029, TC-030, TC-031 | tests/ (verify mapping) | Pending |
-| FR-21 | P1 | TC-036 | tests/ (verify mapping) | Pending |
-| FR-23 | P1 | TC-037 | tests/ (verify mapping) | Pending |
-| FR-28 | P1 | TC-066 | tests/ (verify mapping) | Pending |
-| FR-29 | P1 | TC-067, TC-068, TC-069, TC-070, TC-071 | tests/ (verify mapping) | Pending |
-| FR-30 | P1 | TC-072 | tests/ (verify mapping) | Pending |
-| FR-31 | P1 | TC-073, TC-074, TC-075, TC-078 | tests/ (verify mapping) | Pending |
-| FR-32 | P1 | TC-080, TC-081, TC-082, TC-083 | tests/ (verify mapping) | Pending |
-| FR-33 | P1 | TC-084, TC-085 | tests/ (verify mapping) | Pending |
-| FR-34 | P1 | TC-090, TC-091 | tests/ (verify mapping) | Pending |
-| FR-35 | P1 | TC-092, TC-093 | tests/ (verify mapping) | Pending |
-| FR-36 | P1 | TC-094 | tests/ (verify mapping) | Pending |
-| FR-39 | P1 | TC-098 | tests/ (verify mapping) | Pending |
-| FR-42 | P1 | TC-127 | tests/ (verify mapping) | Pending |
-| NFR-03 | P1 | TC-128 | tests/ (verify mapping) | Pending |
-| NFR-04 | P1 | TC-112 | tests/ (verify mapping) | Pending |
-| NFR-05 | P1 | TC-113 | tests/ (verify mapping) | Pending |
-| NFR-06 | P1 | TC-114 | tests/ (verify mapping) | Pending |
-| NFR-07 | P1 | TC-115 | tests/ (verify mapping) | Pending |
-| NFR-12 | P1 | TC-121, TC-122 | tests/ (verify mapping) | Pending |
+## 1. Purpose
 
-- **P1 Coverage Summary:** 46 / 46 P1 IDs listed (100% target; confirm every row has an automated spec & status).
+This document records the traceability approach for the Toolshop Full AI-Driven QA Project.
+
+The traceability chain is:
+
+**SRS Requirement → Acceptance Scenario → Test Case → Automated Test → Execution Evidence → Defect (if applicable)**
+
+Each test should reference an existing SRS requirement. Automated tests should retain a traceable reference to their corresponding test case.
+
+## 2. Requirement Coverage
+
+The project handoff identifies 46 P1 requirement IDs as the required RTM scope.
+
+The actual 46 IDs and their complete mappings must be verified against `docs/01-srs.md`. They are not reproduced here because the complete requirement inventory is not available in this handoff.
+
+| Traceability Item | Expected Source | Verification |
+|---|---|---|
+| Requirement ID | `docs/01-srs.md` | Confirm exact ID and priority |
+| Acceptance Scenario | `features/*.feature` | Confirm matching requirement tag |
+| Manual Test Case | `docs/10-test-cases.csv` or approved test-case artifact | Confirm SRS ID reference |
+| Automated Test | Playwright test files | Confirm test-case reference |
+| Execution Evidence | Playwright reports and screenshots | Confirm actual execution |
+| Defect | `docs/12-defect-summary.md` and GitHub Issues | Confirm issue exists and URL is valid |
+
+## 3. Traceability Rules
+
+1. Every test case must reference a valid SRS ID.
+2. Every acceptance scenario should identify its applicable requirement.
+3. Every automated test should reference its test case ID.
+4. Execution results must be based on actual Playwright output.
+5. Defect references must use real, verified issue URLs.
+6. Unresolved requirements must remain marked `[VERIFY]`.
+7. Missing traceability must be recorded as a gap, not silently assumed complete.
+
+## 4. P1 Requirement Verification
+
+Required P1 requirement count: **46** (as specified in the project handoff).
+
+Verification status: **Pending local inspection**.
+
+Before claiming full P1 coverage:
+
+- Extract all P1 IDs from the approved SRS.
+- Confirm that exactly 46 applicable P1 IDs exist.
+- Match every ID to an acceptance scenario.
+- Match every ID to at least one test case where applicable.
+- Match automated coverage where required.
+- Identify untested or partially covered requirements.
+
+## 5. Known Traceability References
+
+| Reference | Related Requirement / Test | Note |
+|---|---|---|
+| TC-027 | Registration API requirement - exact SRS ID to verify | Persistent API validation failure; BUG-011 |
+| BUG-001–BUG-010 | UI requirement IDs to verify | Exploratory findings; map each to its exact SRS ID |
+| TC-104–TC-107 | Exact SRS IDs to verify | Fixture instability; not automatically an application defect |
+
+## 6. Coverage Reporting
+
+Do not report 100% coverage until the actual requirement IDs, acceptance scenarios, test cases, and automation references have been checked.
+
+| Coverage Metric | Result |
+|---|---|
+| Required P1 IDs | 46 |
+| Verified P1 IDs | `<count>` |
+| P1 IDs with acceptance scenarios | `<count>` |
+| P1 IDs with test cases | `<count>` |
+| P1 IDs with automated tests | `<count>` |
+| Uncovered P1 IDs | `<count>` |
+
+## 7. Conclusion
+
+The traceability structure supports requirement-to-test mapping and defect investigation. Final coverage percentages depend on verification of the actual SRS, feature files, test-case inventory, and Playwright test references.

@@ -1,98 +1,141 @@
-﻿# Toolshop AI-Driven QA
+﻿# Toolshop - Full AI-Driven QA Project
 
-Module 18 Full AI-Driven QA Project for the Toolshop application.
+A software quality assurance project for the Toolshop web application, developed as part of Module 18 using AI-assisted testing techniques and Playwright automation.
 
-## Targets
+## Project Information
 
-- **Stable Application:** https://practicesoftwaretesting.com
-- **API:** https://api.practicesoftwaretesting.com
-- **Bug-Hunting Target:** https://bugs.practicesoftwaretesting.com
+| Item | Details |
+|---|---|
+| Project | Toolshop |
+| Assignment | Module 18 - Full AI-Driven QA Project |
+| Selected Option | Option A |
+| Automation | Playwright |
+| Language | JavaScript |
+| Main Branch | `main` |
+| Completion Branch | `module18-completion` |
 
-## AI Tool & Model
+## Application Under Test
 
-- **Tool / Model:** Gemini / GitHub Copilot (Update with the exact model used)
-- **Prompt & Review Logs:**
-  - `docs/prompts/`
-  - `docs/00-ai-usage-log.md`
-  - `docs/00-ai-review-log.md`
+- Normal application: https://practicesoftwaretesting.com/
+- Buggy application: https://with-bugs.practicesoftwaretesting.com/
+- API documentation: https://api.practicesoftwaretesting.com/docs/api-docs.json
 
-## Setup
+## Project Objectives
 
-Install project dependencies:
+- Analyze and document application requirements.
+- Develop Gherkin acceptance scenarios.
+- Design functional, negative, boundary, API, and non-functional test cases.
+- Apply AI-assisted test generation and review.
+- Automate application tests using Playwright.
+- Perform exploratory testing and record defects.
+- Maintain requirement-to-test traceability.
+- Execute tests locally and through GitHub Actions.
+
+## Repository Structure
+
+The following is a representative structure. Verify actual filenames and folders in the repository before treating it as a complete inventory.
+
+```text
+toolshop-ai-driven-qa/
+├── docs/
+│   ├── evidence/
+│   ├── prompts/
+│   ├── test-cases/
+│   ├── 00-ai-usage-log.md
+│   ├── 00-ai-review-log.md
+│   ├── 01-srs.md
+│   ├── 11-execution-report.md
+│   ├── 12-defect-summary.md
+│   ├── 13-traceability.md
+│   └── 14-test-summary.md
+├── features/
+├── tests/
+├── .github/
+│   └── workflows/
+├── .gitignore
+├── package.json
+└── playwright.config.js
+```
+
+## Test Automation
+
+The project uses Playwright for browser and API-related automation.
+
+Install dependencies:
 
 ```bash
-npm ci
+npm install
 ```
 
-Install Playwright browsers:
+Install Playwright browsers if required:
 
 ```bash
-npx playwright install --with-deps
+npx playwright install
 ```
 
-Create your environment file:
-
-```powershell
-Copy-Item .env.example .env
-```
-
-### Environment Variables
-
-Configure the following variables in your `.env` file and GitHub Actions Secrets:
-
-```env
-BASE_URL=https://practicesoftwaretesting.com
-API_URL=https://api.practicesoftwaretesting.com
-TEST_USER_EMAIL=your_test_email
-TEST_USER_PASSWORD=your_test_password
-```
-
-**Important:** Never commit your `.env` file or expose your credentials.
-
-## Run Tests & Reports
-
-Run all Playwright tests:
+Run the test suite:
 
 ```bash
 npx playwright test
 ```
 
-Run a specific API test:
+Run with the HTML reporter:
 
 ```bash
-npx playwright test --project=api --grep "TC-107" --reporter=list
+npx playwright test --reporter=html
 ```
 
-Open the HTML test report:
+View the HTML report:
 
 ```bash
 npx playwright show-report
 ```
 
-## Key Artifacts
+Confirm available npm scripts in `package.json` before using any project-specific command.
 
-### SRS & QA Documentation
+## AI-Assisted QA
 
-- `docs/01-srs.md`
-- `docs/04-interfaces.md`
-- `docs/07-qa-strategy.md`
-- `docs/08-test-plan.md`
+AI assistance is documented in:
 
-### Acceptance Criteria & Test Cases
+- `docs/00-ai-usage-log.md`
+- `docs/00-ai-review-log.md`
+- `docs/prompts/`
 
-- `docs/09-acceptance/toolshop.feature`
-- `docs/10-test-cases.csv`
+AI-generated outputs are subject to human review. Unsupported assumptions must be marked for verification, and test assertions must not be weakened to force passing results.
 
-### Execution & Defect Reports
+## Known Defects
 
-- `docs/11-execution-report.md`
-- `docs/12-defect-summary.md` (includes BUG-011 on TC-027: 201 vs 422)
+The current handoff records 11 exploratory/API observations, including:
 
-### Traceability & Test Summary
+- Catalogue sorting and price filtering issues.
+- Product details action layout and quantity-control issues.
+- Incorrect home route content.
+- Favourite creation inconsistency.
+- Registration input validation issues.
+- Customer dropdown data issue.
+- Registration API accepting malformed email with HTTP 201.
 
-- `docs/13-traceability.md` (46 P1 SRS IDs)
-- `docs/14-test-summary.md`
+See `docs/12-defect-summary.md` for the detailed inventory.
 
-## 5-Minute Demo Video
+## Execution Status
 
-- **Video Link:** https://youtu.be/ (Update with the actual video URL)
+Three local Playwright runs have been recorded:
+
+| Run | Passed | Failed |
+|---|---:|---:|
+| 1 | 25 | 1 |
+| 2 | 21 | 5 |
+| 3 | 24 | 2 |
+
+The test suite has not demonstrated consistent passing results. Refer to `docs/11-execution-report.md` for the execution details and outstanding issues.
+
+## Security
+
+- Local environment variables are stored in `.env`.
+- Never commit passwords, tokens, or other secrets.
+- Do not include sensitive values in test reports, screenshots, prompts, or logs.
+- Do not weaken assertions to make CI pass.
+
+## Project Status
+
+**In progress - final assignment coverage, traceability, automation stabilization, and CI verification remain to be confirmed.**
