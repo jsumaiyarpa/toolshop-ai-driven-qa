@@ -1,7 +1,7 @@
-
 # AI Usage Log
 
 ## Project Information
+
 - Project: Toolshop AI-Driven QA
 - AI Assistant: ChatGPT
 - Model: GPT-6
@@ -10,20 +10,25 @@
 - Language: JavaScript
 
 ## Purpose
-This document records significant AI-assisted activities throughout the assignment.
+
+This document records significant AI-assisted activities throughout the assignment. All AI-generated outputs are reviewed and verified by the project owner before acceptance.
 
 ## Usage Records
 
-| ID | Date | Assignment Task | AI Tool | Purpose | Output Produced | Human Verification | Status |
-|---|---|---|---|---|---|---|---|
-| AI-001 | 2026-12-27 | A1 | ChatGPT | Initial project setup guidance | Project structure and configuration guidance | Pending verification | In progress |
+| ID     | Task | Tool / Model    | Prompt File              | AI Output                                                                              | What I Changed / Verified                                                                                  | Estimated Time Saved |
+| ------ | ---- | --------------- | ------------------------ | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | -------------------- |
+| AI-001 | A1 | ChatGPT / GPT-6 | N/A (initial setup discussion) | Repository structure, AI usage rules, reviewer guidance, and configuration suggestions | Reviewed AGENTS.md, reviewer instructions, .gitignore, and .env.example. Updated environment placeholders and verified ignore rules. | Approximately 1 hour |
 
 ## Recording Guidelines
-For every significant AI interaction, record:
-- The task and objective.
-- The prompt or prompt file used.
-- The AI-generated output.
-- What was accepted, modified, or rejected.
-- How the output was independently verified.
 
-Do not record unverified AI output as completed work.
+1. Record each significant AI-assisted activity.
+2. Mention the exact reusable prompt file when one was used.
+3. Describe the AI output briefly and accurately.
+4. Record what was independently reviewed, changed, accepted, or rejected.
+5. Estimate time saved realistically.
+6. Do not claim that unverified AI-generated work is complete.
+7. Keep credentials, API keys, and other secrets out of this document.
+
+## Verification Principle
+
+AI suggestions are treated as drafts. The project owner makes the final decisions and verifies all deliverables against the assignment requirements and actual application behavior.
