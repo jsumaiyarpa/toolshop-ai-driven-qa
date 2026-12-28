@@ -58,7 +58,7 @@
 
 \## 3. Product Details
 
-\- URL: Record the actual product URL.
+\- URL: https://practicesoftwaretesting.com/product/01MAY4XVX48CW51C9NQFDXZ8AX
 
 \- User role: Guest
 
@@ -80,7 +80,7 @@
 
 \## 4. Shopping Cart
 
-\- URL: Record the actual cart URL.
+\- URL: https://practicesoftwaretesting.com/checkout
 
 \- User role: Guest
 
@@ -104,13 +104,13 @@
 
 &#x20; - `screenshots/guest/guest-cart-guestSignin.png`
 
-\- Notes: Guest cart and checkout access explored.
+\- Notes: Cart is the first step of the checkout flow. Cart, sign-in, billing address and payment are displayed as steps within the same checkout route.
 
 
 
 \## 5. Guest Checkout
 
-\- URL: Record the actual checkout URL.
+\- URL: https://practicesoftwaretesting.com/checkout
 
 \- User role: Guest
 
@@ -138,7 +138,7 @@
 
 \## 6. Customer Authentication
 
-\- URL: Record the actual login URL.
+\- URL: https://practicesoftwaretesting.com/account
 
 \- User role: Default Customer / New Customer
 
@@ -168,7 +168,7 @@
 
 \## 7. Customer Product and Cart Activities
 
-\- URL: Record the actual product and cart URLs.
+\- URL: https://practicesoftwaretesting.com/product/01MAY8BP2M795BEKT9EP1CY9FA
 
 \- User role: Default Customer / New Customer
 
@@ -212,7 +212,7 @@
 
 \## 8. Customer Checkout
 
-\- URL: Record the actual checkout URL.
+\- URL: https://practicesoftwaretesting.com/checkout
 
 \- User role: Default Customer / New Customer
 
@@ -246,7 +246,7 @@
 
 \## 9. Customer Profile Management
 
-\- URL: Record the actual profile URL.
+\- URL: https://practicesoftwaretesting.com/account/profile
 
 \- User role: Default Customer / New Customer
 
@@ -270,7 +270,7 @@
 
 \## 10. Admin Login
 
-\- URL: Record the actual login URL.
+\- URL: https://practicesoftwaretesting.com/admin/dashboard
 
 \- User role: Default Admin
 
@@ -296,7 +296,7 @@
 
 \## 11. Admin Product Management
 
-\- URL: Record the actual admin product management URL.
+\- URL: https://practicesoftwaretesting.com/admin/products
 
 \- User role: Default Admin
 
@@ -322,7 +322,7 @@
 
 \## 12. Admin Order Management
 
-\- URL: Record the actual admin order management URL.
+\- URL: https://practicesoftwaretesting.com/admin/orders 
 
 \- User role: Default Admin
 
@@ -348,7 +348,7 @@
 
 \## 13. Admin User Management
 
-\- URL: Record the actual admin user management URL.
+\- URL: https://practicesoftwaretesting.com/admin/users 
 
 \- User role: Default Admin
 
@@ -368,33 +368,7 @@
 
 
 
-\## 14. Admin Profile and Password Management
-
-\- URL: Record the actual admin profile URL.
-
-\- User role: Default Admin
-
-\- Visible elements: Admin profile and password management interface.
-
-\- Fields: Record displayed profile and password fields.
-
-\- Validation: Observe profile and password validation.
-
-\- Actions / buttons: Explore available profile and password update actions.
-
-\- Messages: Record exact success or error messages.
-
-\- Screenshots:
-
-&#x20; - `screenshots/defaultAdmin/admin-profile-mgt.png`
-
-&#x20; - `screenshots/defaultAdmin/admin-profile-PassMgt.png`
-
-\- Notes: Admin profile and password management explored.
-
-
-
-\## 15. Admin Shopping Activities
+\## 14. Admin Shopping Activities
 
 \- URL: Record the actual cart URL.
 
