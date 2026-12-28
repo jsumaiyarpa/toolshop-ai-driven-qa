@@ -22,6 +22,7 @@
   },
   "homepage": "https://github.com/jsumaiyarpa/toolshop-ai-driven-qa#readme",
   "devDependencies": {
-    "@playwright/test": "^1.66.1"
+    "@playwright/test": "^1.66.1",
+    "dotenv": "^18.0.10"
   }
 }

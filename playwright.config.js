@@ -1,4 +1,6 @@
-﻿const { defineConfig } = require('@playwright/test');
+﻿require('dotenv').config();
+
+const { defineConfig } = require('@playwright/test');
 
 module.exports = defineConfig({
   testDir: './tests',
@@ -8,7 +10,7 @@ module.exports = defineConfig({
   reporter: 'html',
 
   use: {
-    baseURL: 'https://practicesoftwaretesting.com',
+    baseURL: process.env.BASE_URL || 'https://practicesoftwaretesting.com',
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
   },
