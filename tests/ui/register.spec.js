@@ -1,4 +1,4 @@
-﻿const { test, expect } = require('@playwright/test');
+const { test, expect } = require('@playwright/test');
 const { RegisterPage } = require('../../src/pages/registerPage');
 
 test.describe('Registration Page UI Tests', () => {
@@ -42,5 +42,38 @@ test.describe('Registration Page UI Tests', () => {
     }
 
     await expect(page.getByText('House number is required')).toBeVisible();
+  });
+
+  test('should reject invalid email format', async ({ page }) => {
+    const registerPage = new RegisterPage(page);
+
+    await registerPage.goto();
+    await registerPage.email.fill('invalid-email');
+    await registerPage.submitButton.click();
+
+    await expect(registerPage.email).toHaveAttribute('aria-invalid', 'true');
+    await expect(page.getByText('Email format is invalid')).toBeVisible();
+  });
+
+  test('should reject password shorter than minimum length', async ({ page }) => {
+    const registerPage = new RegisterPage(page);
+
+    await registerPage.goto();
+    await registerPage.password.fill('123');
+    await registerPage.submitButton.click();
+
+    await expect(registerPage.password).toHaveAttribute('aria-invalid', 'true');
+    await expect(
+      page.getByText('Password must be minimal 6 characters long.')
+    ).toBeVisible();
+  });
+
+  test('should allow selecting Bangladesh as country', async ({ page }) => {
+    const registerPage = new RegisterPage(page);
+
+    await registerPage.goto();
+    await registerPage.country.selectOption('BD');
+
+    await expect(registerPage.country).toHaveValue('BD');
   });
 });

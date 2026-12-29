@@ -1,4 +1,4 @@
-# Toolshop Defect Reports
+﻿# Toolshop Defect Reports
 
 
 
@@ -56,6 +56,7 @@ This document records the initial defects identified during exploratory testing 
 
 | BUG-010 | Incorrect User Dropdown Information and Contact Label | User Navigation | Medium | P2 | Reproduced |
 | BUG-011 | API Accepts Malformed Email During Customer Registration | Customer Registration API | High | P1 | Reproduced |
+| BUG-012 | Postcode Lookup Returns 404 Instead of Documented 422 | Postcode Lookup API | Medium | P2 | Reproduced (Automated API Test) |
 
 
 
@@ -763,6 +764,42 @@ The API accepts the malformed email address and returns HTTP 201 Created.
 
 The behavior was reproduced using unique malformed email values across multiple test executions. The automated test correctly fails when the API returns HTTP 201 instead of the expected validation response.
 
+### BUG-012: Postcode Lookup Returns 404 Instead of Documented 422
+
+**Module:** Postcode Lookup API
+
+**Severity:** Medium (Provisional)
+
+**Priority:** P2 (Provisional)
+
+**Status:** Reproduced (Automated API Test)
+
+**Related Test Cases:** TC-140, TC-141, TC-142, TC-143, TC-144
+
+**Endpoint:** `GET /postcode-lookup`
+
+**Description:**
+
+Four invalid-input requests return HTTP 404, whereas the published OpenAPI specification documents HTTP 422 for validation errors.
+
+**Expected Result:**
+
+Invalid or missing required query parameters should return HTTP 422 Unprocessable Entity.
+
+**Actual Result:**
+
+TC-140 through TC-143 receive HTTP 404 with `{"message":"Resource not found"}`. The valid positive-control request TC-144 returns HTTP 200.
+
+**Evidence:**
+
+- Automated tests: `tests/api/catalog-and-lookup.spec.js`.
+- Invalid-input tests: TC-140 through TC-143.
+- Positive-control test: TC-144.
+
+**Verification Notes:**
+
+The endpoint is reachable for valid input. The discrepancy concerns invalid or missing query parameters. No fix or retest has been verified.
+
 ## 4. Severity and Priority Definitions
 
 
@@ -825,11 +862,12 @@ The behavior was reproduced using unique malformed email values across multiple 
 
 
 
-A total of eleven defects have been documented: ten initial exploratory UI findings and one additional API validation defect identified through automated testing. The findings cover navigation, product catalogue, product details, favorites, and customer registration.
+A total of twelve findings have been documented: ten initial exploratory UI defects and two API findings identified through automated testing. The findings cover navigation, product catalogue, product details, favorites, customer registration, and postcode lookup.
 
 
 
 Further retesting is required to confirm reproducibility and finalize defect severity and priority.
+
 
 
 

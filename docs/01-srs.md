@@ -707,6 +707,17 @@ This section defines API requirements based on the Toolshop OpenAPI specificatio
 
 ---
 
+### API-13: Postcode Lookup
+
+- **Priority:** P2
+- **Endpoint:** `GET /postcode-lookup`
+- **Description:** The API shall retrieve address details using country and postcode information.
+- **Acceptance Criteria:**
+  1. The request shall support the required `country` and `postcode` query parameters.
+  2. The optional `house_number` query parameter shall be supported.
+  3. Valid lookup requests shall return the documented address response.
+  4. Missing or invalid parameters shall be tested against documented error responses.
+  5. The response fields shall be checked against the documented postcode lookup schema.
 ## 6. Non-Functional Requirements
 
 **Note:** The numerical performance and reliability thresholds below are proposed QA acceptance targets, not verified existing application guarantees. They must be reviewed and marked `[verify]` until approved or measured.
@@ -920,3 +931,4 @@ The requirements in this document are initially derived from the following proje
 |---|---|---|
 | 1.0 | 28 December 2026 | Initial SRS draft based on available feature inventory, OpenAPI specification, and DevTools evidence. |
 | 1.1 | 28 December 2026 | Revised functional, API, and non-functional requirements following independent review SRS-R1. |
+

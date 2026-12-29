@@ -1,4 +1,4 @@
-# Defect Summary
+﻿# Defect Summary
 
 ## 1. Overview
 
@@ -35,7 +35,7 @@ Verified GitHub Issue URLs are provided where available. BUG-011 is linked to it
 - **Actual view:** Guest/customer header.
 - **Observed behavior:** The navbar displays "Contakt".
 - **Expected behavior:** The contact navigation label should be spelled correctly.
-- **Evidence:** `Not attached / not verified`
+- **Evidence:** `docs/evidence/screenshots/bugs/BUG-001-contact-label.png`
 - **Issue:** `Not created / not verified`
 
 ### BUG-002 - Broken Header Logo
@@ -43,7 +43,7 @@ Verified GitHub Issue URLs are provided where available. BUG-011 is linked to it
 - **Actual view:** Guest/customer header.
 - **Observed behavior:** The header logo image does not render correctly.
 - **Expected behavior:** The configured logo should load and display correctly.
-- **Evidence:** `Not attached / not verified`
+- **Evidence:** `docs/evidence/screenshots/bugs/BUG-002-logo-not-displayed.png`
 - **Issue:** `Not created / not verified`
 
 ### BUG-003 - Reversed Catalogue Sorting
@@ -51,7 +51,7 @@ Verified GitHub Issue URLs are provided where available. BUG-011 is linked to it
 - **Actual view:** Product catalogue.
 - **Observed behavior:** A-Z and Z-A sorting produce reversed ordering.
 - **Expected behavior:** Each sorting option should arrange products in its corresponding direction.
-- **Evidence:** `Not attached / not verified`
+- **Evidence:** `docs/evidence/screenshots/bugs/BUG-003-sorting-reversed.png; docs/evidence/screenshots/bugs/BUG-003-sorting-reversed-2.png`
 - **Issue:** `Not created / not verified`
 
 ### BUG-004 - Price Range Filter Failure
@@ -59,7 +59,7 @@ Verified GitHub Issue URLs are provided where available. BUG-011 is linked to it
 - **Actual view:** Product catalogue.
 - **Observed behavior:** Adjusting the price range slider does not filter the product results as expected.
 - **Expected behavior:** The displayed products should reflect the selected price range.
-- **Evidence:** `Not attached / not verified`
+- **Evidence:** `docs/evidence/screenshots/bugs/BUG-004-price-filter.png`
 - **Issue:** `Not created / not verified`
 
 ### BUG-005 - Product Details Action Layout
@@ -67,7 +67,7 @@ Verified GitHub Issue URLs are provided where available. BUG-011 is linked to it
 - **Actual view:** Product details.
 - **Observed behavior:** The favourites action overlaps the cart action, and the Compare control is missing.
 - **Expected behavior:** Product actions should be displayed without overlap, and the specified Compare control should be available.
-- **Evidence:** `Not attached / not verified`
+- **Evidence:** `docs/evidence/screenshots/bugs/BUG-005-product-buttons.png`
 - **Issue:** `Not created / not verified`
 
 ### BUG-006 - Quantity Controls Failure
@@ -75,7 +75,7 @@ Verified GitHub Issue URLs are provided where available. BUG-011 is linked to it
 - **Actual view:** Product details.
 - **Observed behavior:** Quantity increment/decrement controls fail.
 - **Expected behavior:** The quantity controls should update the displayed quantity according to the supported application rules.
-- **Evidence:** `Not attached / not verified`
+- **Evidence:** `docs/evidence/screenshots/bugs/BUG-006-quantity-controls.png`
 - **Issue:** `Not created / not verified`
 
 ### BUG-007 - Incorrect Home Route Content
@@ -83,7 +83,7 @@ Verified GitHub Issue URLs are provided where available. BUG-011 is linked to it
 - **Actual view:** Home route.
 - **Observed behavior:** The home route loads the Contact page.
 - **Expected behavior:** The home route should display the intended home page.
-- **Evidence:** `Not attached / not verified`
+- **Evidence:** `docs/evidence/screenshots/bugs/BUG-007-homepage-navigation.png`
 - **Issue:** `Not created / not verified`
 
 ### BUG-008 - Inconsistent Favourite Creation
@@ -91,7 +91,7 @@ Verified GitHub Issue URLs are provided where available. BUG-011 is linked to it
 - **Actual view:** Favourites/product interaction.
 - **Observed behavior:** The first click displays "Oeps, something went wrong". A subsequent attempt reports that the product is already in favourites.
 - **Expected behavior:** The favourite operation should provide a consistent, accurate response and maintain the correct favourite state.
-- **Evidence:** `Not attached / not verified`
+- **Evidence:** `docs/evidence/screenshots/bugs/BUG-008-favorites-error.png; docs/evidence/screenshots/bugs/BUG-008-favorites-error-2.png`
 - **Issue:** `Not created / not verified`
 
 ### BUG-009 - Valid First Name Rejected
@@ -99,7 +99,7 @@ Verified GitHub Issue URLs are provided where available. BUG-011 is linked to it
 - **Actual view:** Registration.
 - **Observed behavior:** The first name "Sumaiya Jannat" is rejected with "Invalid character."
 - **Expected behavior:** A valid name containing a space should be handled according to the approved registration validation rules.
-- **Evidence:** `Not attached / not verified`
+- **Evidence:** `docs/evidence/screenshots/bugs/BUG-009-registration-validation.png`
 - **Issue:** `Not created / not verified`
 
 ### BUG-010 - Customer Dropdown Data Error
@@ -107,7 +107,7 @@ Verified GitHub Issue URLs are provided where available. BUG-011 is linked to it
 - **Actual view:** Customer account dropdown.
 - **Observed behavior:** The dropdown displays "User Data not found".
 - **Expected behavior:** The dropdown should display the appropriate customer account information when available.
-- **Evidence:** `Not attached / not verified`
+- **Evidence:** `docs/evidence/screenshots/bugs/BUG-010-user-dropdown.png`
 - **Issue:** `Not created / not verified`
 
 ### BUG-011 - Malformed Email Accepted by Registration API
@@ -117,12 +117,25 @@ Verified GitHub Issue URLs are provided where available. BUG-011 is linked to it
 - **Observed behavior:** A malformed email registration request returns HTTP 201.
 - **Expected behavior:** The malformed email request should be rejected with HTTP 422, as expected by the API test.
 - **Automation reference:** TC-027
-- **Evidence:** `Not attached / not verified`
+- **Evidence:** Playwright execution: `TC-027` failed locally on 2026-12-29. The malformed email request returned HTTP 201 instead of the expected HTTP 422. See `test-results/api-auth-TC-027-Reject-registration-with-malformed-email-api/error-context.md`.
 - **Issue:** https://github.com/jsumaiyarpa/toolshop-ai-driven-qa/issues/1
+
+### BUG-012 - Postcode Lookup Returns 404 Instead of Documented 422
+
+- **Actual view:** Postcode Lookup API.
+- **Endpoint:** `GET /postcode-lookup`
+- **Observed behavior:** Four invalid-input requests return HTTP 404 (`Resource not found`).
+- **Expected behavior:** OpenAPI documents HTTP 422 for invalid or missing required query parameters.
+- **Automation reference:** TC-140, TC-141, TC-142, TC-143.
+- **Positive control:** TC-144 returns HTTP 200 for valid input.
+- **Evidence:** `tests/api/catalog-and-lookup.spec.js`.
+- **Status:** Open; contract discrepancy reproduced. Fix not verified.
+- **Severity / Priority:** Medium / P2 (provisional).
+- **Issue:** `Not created / not verified`
 
 ## 4. Summary
 
-A total of 11 observed defects are recorded in this document.
+A total of 12 observed findings are recorded: 10 exploratory UI defects and 2 API findings.
 
 These are exploratory-testing observations and an API automation finding. They should not all be described as independently reproduced or fixed unless supporting evidence exists.
 
@@ -145,3 +158,7 @@ No completed retest has been verified for the defects listed below. Results are 
 | BUG-009 | N/A | Not retested | Not available |
 | BUG-010 | N/A | Not retested | Not available |
 | BUG-011 | N/A | Not retested | Not available |
+| BUG-012 | N/A | Not retested | Automated API test results available; fix not verified |
+
+
+

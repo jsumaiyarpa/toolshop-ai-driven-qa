@@ -81,6 +81,20 @@ The purpose is to identify incorrect assumptions, omissions, ambiguity, technica
 | B1-R1 | Test Plan | B1-R1-03 | Risk table does not include likelihood scoring. | Low | Rejected | B1 requires risks and mitigations. Impact × likelihood scoring is covered by the A10 QA strategy requirement. | Closed - No change |
 | B2-R1 | Gherkin acceptance scenarios | B2-R1-01 | Guest favourites scenario title implied that guest access is restricted, although the behavior remains unresolved in OQ-03. | Medium | Changed | Renamed the scenario to 'Observe guest favourite behavior'. The steps record the observed authentication requirement and response without assuming the expected outcome. | Closed - Wording corrected and verified |
 
+
+| STRATEGY-R1 | QA Strategy v1 | STRATEGY-R1-01 | Risk priorities were assigned without a defined Impact x Likelihood scoring method. | High | Changed | Introduced a 1-3 scoring scale and explicit P1-P3 score mapping; recalculated all risk priorities. | Updated in v2 |
+| STRATEGY-R1 | QA Strategy v1 | STRATEGY-R1-02 | Risk references used identifiers that do not exist in the SRS. | High | Accepted | Replaced the invalid references with actual FR, API and NFR identifiers from the SRS. | Updated in v2 |
+| STRATEGY-R1 | QA Strategy v1 | STRATEGY-R1-03 | Registration and input validation risks were not represented separately in the risk matrix. | High | Accepted | Added a dedicated P1 risk covering malformed, missing, duplicate and boundary input validation. | Updated in v2 |
+| STRATEGY-R1 | QA Strategy v1 | STRATEGY-R1-04 | The strategy did not distinguish unique test cases from browser-specific test executions. | Medium | Changed | Documented 11 unique UI scenarios, 17 unique API tests and 50 discovered executions separately. | Updated in v2 |
+| STRATEGY-R1 | QA Strategy v1 | STRATEGY-R1-05 | Entry criteria used vague statements such as account verification without measurable checks. | Medium | Changed | Specified URL/API response checks, authentication verification, cleanup verification and dependency readiness. | Updated in v2 |
+| STRATEGY-R1 | QA Strategy v1 | STRATEGY-R1-06 | Exit criteria did not explicitly require three full-suite runs or explain flaky tests. | High | Accepted | Added three full-suite executions and a requirement to fix or explicitly quarantine flaky tests. | Updated in v2 |
+| STRATEGY-R1 | QA Strategy v1 | STRATEGY-R1-07 | Running every UI test on all three browsers was implied, although the project specifically requires P1 UI tests across Chromium, Firefox and WebKit. | Low | Rejected | Retained the narrower requirement: P1 UI journeys must pass on all three required browser projects. This avoids unnecessary expansion of the browser matrix. | Closed - No change to scope |
+| STRATEGY-R1 | QA Strategy v1 | STRATEGY-R1-08 | Performance/load testing with k6 could be treated as a mandatory release gate despite being identified as a bonus task. | Low | Rejected | Kept k6 outside the required baseline unless separately approved; mandatory performance requirements remain traceable to the SRS. | Closed - No change to scope |
+
+
+| STRATEGY-R1 | QA Strategy v2 | STRATEGY-R1-09 | The risk scoring table does not explicitly distinguish the Impact scale from the Likelihood scale. | Low | Changed | Clarify that both dimensions independently use Low=1, Medium=2 and High=3 before multiplying them. | Updated in v2 |
+| STRATEGY-R1 | QA Strategy v2 | STRATEGY-R1-10 | The strategy does not define when risk ratings must be reassessed after new evidence or application changes. | Medium | Accepted | Add a reassessment rule covering newly discovered P1 defects, repeated CI failures, significant application changes and failed mitigations. | Updated in v2 |
+
 ## Review Principles
 
 
@@ -112,3 +126,5 @@ The purpose is to identify incorrect assumptions, omissions, ambiguity, technica
 - Rejected findings: 10
 
 - Pending verification: 19
+
+

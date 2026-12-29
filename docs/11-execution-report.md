@@ -43,134 +43,158 @@ No assertions were weakened to obtain a passing result.
 
 ## 3. Latest Automation Execution Results
 
-The following results represent the latest recorded UI and API automation executions after the additional UI test coverage was committed.
+The latest full Playwright execution was performed on 30 December 2026 using one worker across all configured projects: Chromium, Firefox, WebKit, and API.
 
-These results are reported separately from the three historical executions in Section 2.
+### 3.1 Full Suite Execution
 
-### 3.1 UI Automation
+| Metric | Result |
+|---|---:|
+| Total Executions | 82 |
+| Passed | 77 |
+| Failed | 5 |
+| Pass Rate | 93.90% |
+| Workers | 1 |
+| Overall Result | Failed |
+
+The latest full-suite execution recorded 77 passes and five failures. All five failures were API validation issues.
+
+### 3.2 UI Automation
 
 | Metric | Result |
 |---|---|
 | Framework | Playwright |
 | Browser Projects | Chromium, Firefox, WebKit |
-| Unique UI Test Scenarios | 11 |
+| Unique UI Test Scenarios | 17 |
 | Browser Projects | 3 |
-| Total Executions | 33 |
-| Passed | 33 |
-| Failed | 0 |
-| Result | Passed |
+| Total Browser Executions | 51 |
+| Latest Full-Suite UI Failures | 0 |
+| Latest Full-Suite UI Result | Passed |
 
-The UI suite contains 11 unique test scenarios. Each scenario was executed across three browser projects, resulting in 33 successful browser-specific executions.
+The 17 unique UI scenarios were executed across three browser projects, producing 51 browser-specific executions.
 
-### 3.2 API Automation
+The homepage Firefox price-sorting test initially failed because the test read product prices before the sorting operation had completed. The test was updated to wait for the sorted state using Playwright's polling assertion. A standalone Firefox homepage run subsequently passed all five homepage tests.
 
-| Metric | Result |
-|---|---|
-| Framework | Playwright |
-| Total Tests | 17 |
-| Passed | 16 |
-| Failed | 1 |
-| Result | One failure |
+The latest full-suite execution also completed without UI failures.
 
-**Failed test:** TC-027 - Reject registration with malformed email.
-
-**Endpoint:** `POST /users/register`
-
-**Observed:** HTTP 201
-**Expected:** HTTP 422
-
-The API accepts a malformed email during registration. This finding is documented as BUG-011 and tracked in GitHub Issue #1.
-
-### 3.3 Overall Interpretation
-
-The latest UI automation execution passed across all three configured browser projects. API automation recorded one persistent validation failure.
-
-The UI and API results are reported separately because they represent different test suites and execution structures.
-
-The 33 UI executions represent 11 unique scenarios executed across three browser projects. They do not represent 33 unique UI test scenarios. The 17 API tests are a separate test suite.
-
-The historical 26-test inventory and the latest UI/API execution counts represent different execution stages and must not be added together or interpreted as one consolidated test inventory.
-
-The earlier three local executions in Section 2 are retained as historical results. They are not the latest execution results.
-
-### 3.3 GitHub Actions CI Execution
-
-A subsequent GitHub Actions execution ran 50 tests and recorded 32 passes and 18 failures.
+### 3.3 API Automation
 
 | Metric | Result |
 |---|---:|
-| Total Executions | 50 |
-| Passed | 32 |
-| Failed | 18 |
-| UI Failures | 17 |
-| API Failures | 1 |
-| Overall Result | Failed |
+| Total API Tests | 31 |
+| Passed | 26 |
+| Failed | 5 |
+| Result | Failed |
 
-The 17 UI failures occurred alongside an HTTP 403 response from the external Toolshop website in the GitHub Actions environment. A local availability check returned HTTP 200. The CI-specific access issue is under investigation; therefore, these UI failures are not classified as confirmed application defects.
+The five failing tests are:
 
-The API failure was TC-027, which received HTTP 201 instead of the expected HTTP 422 for malformed email registration. This is the previously documented BUG-011, tracked in GitHub Issue #1.
+| Test ID | Description | Expected | Actual |
+|---|---|---:|---:|
+| TC-027 | Reject registration with malformed email | 422 | 201 |
+| TC-140 | Reject postcode lookup when country is missing | 422 | 404 |
+| TC-141 | Reject postcode lookup when postcode is missing | 422 | 404 |
+| TC-142 | Reject country exceeding maximum length | 422 | 404 |
+| TC-143 | Reject postcode exceeding maximum length | 422 | 404 |
 
-A separate diagnostic step has been added to the workflow to check the HTTP availability of the configured UI and API targets. Its results are pending.
+TC-027 is tracked as BUG-011 in GitHub Issue #1.
+
+TC-140 through TC-143 represent a postcode lookup validation contract discrepancy and are tracked as BUG-012. The endpoint returns HTTP 404 instead of the documented HTTP 422 for these invalid inputs.
+
+The expected status-code assertions have not been weakened to make the tests pass.
+
+### 3.4 Full-Suite Execution History
+
+| Run | Total | Passed | Failed | Observation |
+|---|---:|---:|---:|---|
+| Current Run 1 | 82 | 76 | 6 | Firefox price sorting and five API failures |
+| Current Run 2 | 82 | 77 | 5 | Firefox issue resolved; five API failures remain |
+
+The Firefox sorting issue was addressed between these two executions.
+
+The earlier three historical executions in Section 2 were performed against a different, smaller test inventory. They are retained as historical results and are not counted as three executions of the current 82-test suite.
+
+The current suite has two recorded full executions. The three-run execution requirement is therefore not yet established for the current test inventory.
+
+### 3.5 GitHub Actions CI Execution
+
+The previously recorded GitHub Actions execution ran 50 tests and recorded 32 passes and 18 failures. Seventeen UI failures occurred alongside an HTTP 403 response from the external Toolshop website in the GitHub Actions environment. One API failure was TC-027.
+
+These results belong to an earlier execution stage and are retained as historical CI evidence. A new successful CI execution with an uploaded HTML report artifact has not yet been established by the latest local test results.
 
 ## 4. Known Execution Issues
 
-### TC-027 - Malformed Email Registration
+### BUG-011 — Malformed Email Registration
 
-The API test identified that a registration request containing a malformed email address returned HTTP 201 instead of the expected HTTP 422 response.
+- Test ID: TC-027
+- Endpoint: `POST /users/register`
+- Expected: HTTP 422
+- Actual: HTTP 201
 
-This behavior is tracked as BUG-011.
+The API accepts a malformed email address during registration instead of rejecting it with the expected validation response.
 
-### TC-104-TC-107 - Fixture and Request Context Instability
+### BUG-012 — Postcode Lookup Validation
 
-During Run 2, transient failures included:
+- Test IDs: TC-140, TC-141, TC-142, TC-143
+- Endpoint: `GET /postcode-lookup`
+- Expected: HTTP 422
+- Actual: HTTP 404
 
-- 30-second timeouts.
-- Request context disposed errors.
-- Failures associated with the TC-104-TC-107 fixture.
+The endpoint returns HTTP 404 for missing and oversized country or postcode parameters instead of the documented HTTP 422 validation response.
 
-Further investigation is required to determine whether these failures originate from fixture lifecycle management, request-context cleanup, or environment instability.
+### Firefox Homepage Price Sorting
 
-### Homepage Product Listing Visibility
+The Firefox homepage price-sorting test initially failed because the UI had not completed sorting when the assertion read the product prices.
 
-Run 3 included an intermittent Chromium visibility timeout involving homepage product listings.
+The synchronization logic was updated to wait for the sorted state. A standalone Firefox homepage run passed all five tests, and the subsequent full-suite run passed the Firefox test.
 
-The issue requires investigation before classifying it as an application defect or an automation synchronization problem.
+This issue is treated as an automation synchronization problem rather than a confirmed application defect.
 
 ## 5. Known Test Execution Limitations
 
-The historical execution inventory referenced in Section 2 contained 26 Playwright tests.
+The latest test inventory contains:
 
-The latest recorded execution results in Section 3 represent additional and separately reported automation coverage:
+- 17 unique UI scenarios, executed across Chromium, Firefox, and WebKit.
+- 31 API tests.
+- 82 total browser-specific and API test executions in the full suite.
 
-- UI: 11 unique scenarios executed across three browser projects, producing 33 successful executions.
-- API: 17 tests, with 16 passing and one failing.
+The Module 18 B6 requirement calls for:
 
-The Module 18 B6 requirement calls for 40 UI tests and 30 API tests, in addition to E2E, data-isolation, and axe smoke coverage.
+- 40 unique UI tests.
+- 30 API tests.
+- At least one full end-to-end journey.
+- At least one data-isolation test.
+- At least one accessibility smoke test using axe.
+- P1 UI tests passing on Chromium, Firefox, and WebKit.
 
-Completion of these requirements has not been established by the available handoff. The actual unique test inventory, requirement mapping, and execution evidence must be inspected before reporting B6 as complete.
+The API test-count requirement is met with 31 tests. The 40 unique UI test requirement is not yet met with 17 unique scenarios.
 
-The 33 UI browser executions must not be counted as 33 unique UI tests when evaluating the 40-UI-test requirement.
+Completion of the E2E, data-isolation, and axe accessibility requirements must be verified separately before B6 can be reported as complete.
+
+The 51 browser-specific UI executions must not be counted as 51 unique UI tests.
 
 ## 6. Follow-up Actions
 
 | ID | Action | Priority | Status |
 |---|---|---|---|
 | EA-01 | Investigate BUG-011 and TC-027 | High | Open |
-| EA-02 | Investigate TC-104-TC-107 fixture lifecycle failures | High | Open |
-| EA-03 | Investigate homepage product-list visibility timeout | Medium | Open |
-| EA-04 | Verify required unique UI and API test inventory for B6 | High | Pending verification |
-| EA-05 | Verify E2E, data-isolation, and axe smoke coverage | High | Pending verification |
-| EA-06 | Execute the complete suite after investigation | High | Pending |
-| EA-07 | Verify GitHub Actions execution and artifacts | High | Pending |
+| EA-02 | Investigate BUG-012 and postcode lookup validation | High | Open |
+| EA-03 | Increase unique UI test coverage to 40 | High | Pending |
+| EA-04 | Verify full E2E journey coverage | High | Pending verification |
+| EA-05 | Verify data-isolation test coverage | High | Pending verification |
+| EA-06 | Verify axe accessibility smoke coverage | High | Pending verification |
+| EA-07 | Complete the third full-suite execution | High | Pending |
+| EA-08 | Verify GitHub Actions execution and HTML report artifact | High | Pending |
+| EA-09 | Update traceability and final test summary | High | Pending |
 
 ## 7. Conclusion
 
-Three historical local executions were recorded against the 26-test suite. TC-027 was a persistent failure across all three runs, while additional intermittent automation failures occurred in the second and third runs.
+The latest full Playwright execution recorded 77 passes and five failures out of 82 tests, achieving a 93.90% pass rate.
 
-The latest recorded UI execution passed all 33 browser-specific executions, representing 11 unique scenarios across Chromium, Firefox, and WebKit. The latest API execution recorded 16 passes and one failure.
+The UI suite completed without failures across Chromium, Firefox, and WebKit. It contains 17 unique scenarios and 51 browser-specific executions.
 
-The historical execution results and latest UI/API results represent separate execution stages and have therefore been reported independently.
+The API suite contains 31 tests, of which 26 passed and five failed. The failures represent two validation defects: BUG-011 for malformed email registration and BUG-012 for postcode lookup validation.
 
-The project requires further stabilization, test inventory verification, and evidence verification before a fully passing execution status or complete B6 compliance can be reported.
+The Firefox price-sorting synchronization issue was resolved and passed in the subsequent full-suite execution.
 
-**Execution status: Not consistently passing.**
+The project still requires additional unique UI test coverage, verification of E2E, data-isolation and accessibility smoke tests, a third full-suite execution, and final CI verification.
+
+**Execution status: Partially passing. B6 completion is not yet established.**
