@@ -1,4 +1,4 @@
-# Test Execution Report
+﻿# Test Execution Report
 
 ## 1. Project Information
 
@@ -24,7 +24,7 @@ Three local Playwright executions were performed against the current test suite 
 | Run | Passed | Failed | Duration | Observations |
 |---|---:|---:|---|---|
 | Run 1 | 25 | 1 | 39.3 seconds | TC-027 failed |
-| Run 2 | 21 | 5 | 1.5 minutes | TC-027 and transient fixture/request-context failures on TC-104–TC-107 |
+| Run 2 | 21 | 5 | 1.5 minutes | TC-027 and transient fixture/request-context failures on TC-104â€“TC-107 |
 | Run 3 | 24 | 2 | 57.1 seconds | TC-027 and intermittent Chromium homepage product-list visibility timeout |
 
 ### 2.2 Execution Interpretation
@@ -45,13 +45,13 @@ The API test identified that a registration request containing a malformed email
 
 This behavior is tracked as BUG-011.
 
-### TC-104–TC-107 - Fixture and Request Context Instability
+### TC-104â€“TC-107 - Fixture and Request Context Instability
 
 During Run 2, transient failures included:
 
 - 30-second timeouts.
 - Request context disposed errors.
-- Failures associated with the TC-104–TC-107 fixture.
+- Failures associated with the TC-104â€“TC-107 fixture.
 
 Further investigation is required to determine whether these failures originate from fixture lifecycle management, request-context cleanup, or environment instability.
 
@@ -74,7 +74,7 @@ Completion of these requirements has not been established by the available hando
 | ID | Action | Priority | Status |
 |---|---|---|---|
 | EA-01 | Investigate BUG-011 and TC-027 | High | Open |
-| EA-02 | Investigate TC-104–TC-107 fixture lifecycle failures | High | Open |
+| EA-02 | Investigate TC-104â€“TC-107 fixture lifecycle failures | High | Open |
 | EA-03 | Investigate homepage product-list visibility timeout | Medium | Open |
 | EA-04 | Verify required UI and API test inventory for B6 | High | Pending verification |
 | EA-05 | Verify E2E, data-isolation, and axe smoke coverage | High | Pending verification |
@@ -88,3 +88,47 @@ Three local executions were recorded. TC-027 is a persistent failure across all 
 The project requires further stabilization and evidence verification before a fully passing execution status can be reported.
 
 **Execution status: Not consistently passing.**
+## 3. Latest Automation Execution Results
+
+The following results represent the latest recorded UI and API automation executions after the additional UI test coverage was committed.
+
+### 3.1 UI Automation
+
+| Metric | Result |
+|---|---|
+| Framework | Playwright |
+| Browser Projects | Chromium, Firefox, WebKit |
+| Test Scenarios | 11 |
+| Total Executions | 33 |
+| Passed | 33 |
+| Failed | 0 |
+| Result | Passed |
+
+The UI suite contains 11 test scenarios executed across three browser projects, resulting in 33 successful executions.
+
+### 3.2 API Automation
+
+| Metric | Result |
+|---|---|
+| Framework | Playwright |
+| Total Tests | 17 |
+| Passed | 16 |
+| Failed | 1 |
+| Result | One failure |
+
+**Failed test:** TC-027 â€” Reject registration with malformed email.
+
+**Endpoint:** `POST /users/register`
+
+**Observed:** HTTP 201
+**Expected:** HTTP 422
+
+The API accepts a malformed email during registration. This finding is documented as BUG-011 and tracked in GitHub Issue #1.
+
+### 3.3 Overall Interpretation
+
+The latest UI automation execution passed across all three configured browser projects. API automation recorded one persistent validation failure.
+
+The UI and API results are reported separately because they represent different test suites. The 33 UI executions and 17 API tests must not be combined into a single pass-rate claim without considering their different execution structures.
+
+The earlier three local executions in Section 2 are retained as historical results. They are not the latest execution results.

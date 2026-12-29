@@ -2,17 +2,53 @@
 
 ## 1. Project Overview
 
-The Toolshop project applies AI-assisted techniques throughout the software testing lifecycle, including requirements analysis, acceptance scenario preparation, test design, exploratory testing support, automation, and defect documentation.
+| Field | Details |
+|---|---|
+| Project | Toolshop |
+| Project Type | Module 18 - Full AI-Driven QA Project |
+| Option | A |
+| Automation Framework | Playwright |
+| Language | JavaScript |
 
-**Project:** Toolshop
-**Project Type:** Module 18 - Full AI-Driven QA Project
-**Option:** A
-**Automation Framework:** Playwright
-**Language:** JavaScript
+The project applies AI-assisted techniques to requirements analysis, test design, exploratory testing, automation, and defect documentation.
 
-## 2. Execution Summary
+## 2. Latest Execution Summary
 
-Three local Playwright executions were recorded.
+### 2.1 UI Automation
+
+| Metric | Result |
+|---|---|
+| Browser Projects | Chromium, Firefox, WebKit |
+| Test Scenarios | 11 |
+| Total Executions | 33 |
+| Passed | 33 |
+| Failed | 0 |
+| Result | Passed |
+
+All 11 UI test scenarios passed across the three configured browser projects.
+
+### 2.2 API Automation
+
+| Metric | Result |
+|---|---|
+| Total Tests | 17 |
+| Passed | 16 |
+| Failed | 1 |
+| Result | One failure |
+
+**Failed test:** TC-027 - Reject registration with malformed email.
+
+- Endpoint: `POST /users/register`
+- Observed response: HTTP 201
+- Expected response: HTTP 422
+- Defect: BUG-011
+- Tracking: GitHub Issue #1
+
+The API currently accepts a malformed email during registration.
+
+### 2.3 Historical Execution Results
+
+Three earlier local executions were recorded before the additional UI test coverage:
 
 | Run | Passed | Failed | Total | Duration |
 |---|---:|---:|---:|---|
@@ -20,77 +56,76 @@ Three local Playwright executions were recorded.
 | 2 | 21 | 5 | 26 | 1.5 minutes |
 | 3 | 24 | 2 | 26 | 57.1 seconds |
 
-The suite did not achieve consistent passing results.
+TC-027 failed in all three historical runs. Other failures included intermittent request-context and homepage product-list visibility issues.
 
-TC-027 failed in all three runs. Other failures included transient fixture/request-context problems and a homepage product-list visibility timeout.
+These results are historical and are not the latest execution results.
 
 ## 3. Defect Summary
 
-The handoff records 11 observed defects:
+The defect inventory contains 11 recorded observations:
 
-- Navbar Contact label spelling.
-- Broken header logo.
-- Reversed catalogue sorting.
-- Non-functional price range filter.
-- Overlapping product actions and missing Compare control.
-- Product quantity controls failing.
-- Incorrect content loaded by the home route.
-- Inconsistent favourite creation behavior.
-- Valid first name rejected during registration.
-- Customer dropdown displays "User Data not found".
-- Malformed registration email returns HTTP 201 instead of HTTP 422.
+| Defect ID | Area | Summary |
+|---|---|---|
+| BUG-001 | Header | Misspelled Contact label |
+| BUG-002 | Header | Broken logo image |
+| BUG-003 | Catalogue | Reversed sorting behavior |
+| BUG-004 | Catalogue | Price range filter failure |
+| BUG-005 | Product details | Overlapping actions and missing Compare control |
+| BUG-006 | Product details | Quantity controls failure |
+| BUG-007 | Home route | Incorrect page content |
+| BUG-008 | Favourites | Inconsistent favourite creation |
+| BUG-009 | Registration | Valid first name containing a space rejected |
+| BUG-010 | Customer account | User dropdown displays data error |
+| BUG-011 | Registration API | Malformed email accepted with HTTP 201 |
 
-The detailed observations are maintained in `docs/12-defect-summary.md`.
+Detailed observations are maintained in `docs/12-defect-summary.md`.
+
+The defects are recorded as open or not verified as fixed unless retest evidence establishes otherwise. Severity assessments remain provisional.
 
 ## 4. AI-Assisted QA Reflections
 
-### Reflection 1 - API Validation and Negative Testing
+### 4.1 API Validation and Negative Testing
 
-The TC-027 finding demonstrates why negative API tests are necessary. A registration endpoint returning HTTP 201 for malformed email input can indicate an input-validation or response-contract problem.
+TC-027 demonstrates the importance of negative API testing. AI can help generate invalid input classes and review response expectations, but actual application behavior must be established through execution.
 
-AI can assist in generating negative input classes and reviewing expected API behavior. The actual response must still be verified through execution.
+### 4.2 Boundary and Input Validation
 
-### Reflection 2 - Boundary and Input Validation
+BUG-009 highlights the need to test realistic input variations, including valid names containing spaces. Validation expectations should come from approved requirements.
 
-The first-name validation observation highlights the importance of testing realistic input variations, including names containing spaces.
+### 4.3 State Transition Testing
 
-AI-generated test data should include realistic valid and invalid classes. Validation rules must come from approved requirements rather than assumptions.
+BUG-008 demonstrates why stateful interactions should be tested through initial state, attempted transition, response, and resulting state.
 
-### Reflection 3 - State Transition Testing
+### 4.4 UI Behavior and Visual Testing
 
-The inconsistent favourite behavior illustrates why testing only a button click is insufficient.
+The exploratory findings demonstrate that functional assertions alone may not detect all navigation, layout, and visual issues. Browser execution and human inspection remain necessary.
 
-The test should consider the initial favourite state, the attempted transition, the response, and the resulting state. Repeated operations should be examined without assuming undocumented behavior.
+### 4.5 Automation Reliability
 
-### Reflection 4 - UI Behavior and Visual Testing
+The earlier intermittent failures show that an automation failure is not automatically an application defect. Fixture lifecycle, synchronization, and test isolation should be investigated without weakening assertions merely to obtain passing results.
 
-The catalogue sorting, price filter, broken logo, overlapping controls, and incorrect home route show that functional assertions alone may not cover all user-visible issues.
+## 5. Traceability and Outstanding Work
 
-AI can help identify additional visual and navigation test scenarios. Human review and browser execution are still necessary to establish the actual defect.
-
-### Reflection 5 - Automation Reliability
-
-The intermittent request-context and visibility failures demonstrate that an automation failure is not automatically an application defect.
-
-AI-assisted analysis can help investigate fixture lifecycle, synchronization, and test isolation. However, assertions must not be weakened merely to obtain a green run.
-
-## 5. Outstanding Verification
-
-The following items must be checked before final completion claims:
-
-| Item | Required Verification |
+| Item | Current Status |
 |---|---|
-| A1â€“A10 | Compare each deliverable against the assignment rubric |
-| B1â€“B11 | Verify all required deliverables |
-| B6 | Verify 40 UI tests, 30 API tests, E2E, data isolation, and axe smoke |
-| AI review log | Verify at least 40 decided findings and at least 8 rejected findings |
-| RTM | Verify all 46 P1 requirement IDs |
-| GitHub | Verify merge, push, CI status, and artifacts |
+| SRS P1 inventory | 47 identified requirements |
+| Feature inventory | 47 of 47 P1 requirement tags matched |
+| Test case inventory | 130 cases |
+| P1 test cases | 82 |
+| P1 requirement test coverage | Four P1 requirements lack corresponding P1-priority test cases |
+| UI automation | 33 of 33 executions passed |
+| API automation | 16 passed, 1 failed |
+| Defect inventory | 11 recorded observations |
+| RTM | Documented in `docs/13-traceability.md` |
+| Demo video | Not yet recorded |
+| AI usage and review logs | Require final completion verification |
+
+The RTM documents the remaining requirement-to-test and automation mapping gaps. These gaps are not treated as completed coverage.
 
 ## 6. Overall Assessment
 
-The project has recorded meaningful exploratory and automated testing evidence, including one persistent API validation failure and multiple UI observations.
+The latest UI automation execution passed across Chromium, Firefox, and WebKit. API automation identified one outstanding registration validation failure, tracked as BUG-011.
 
-However, the three local executions were not consistently passing. Several assignment-completion metrics remain unverified.
+The project has documented exploratory findings, automated execution evidence, requirement traceability, and AI-assisted QA reflections.
 
-**Overall status: In progress - evidence and execution stabilization required.**
+**Overall status: In progress - final documentation and demo deliverables remain.**
