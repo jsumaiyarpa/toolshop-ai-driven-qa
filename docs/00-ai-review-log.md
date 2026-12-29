@@ -1,8 +1,8 @@
-﻿\# AI Review Log
+﻿# AI Review Log
 
 
 
-\## Purpose
+## Purpose
 
 
 
@@ -14,7 +14,7 @@ The purpose is to identify incorrect assumptions, omissions, ambiguity, technica
 
 
 
-\## Review Records
+## Review Records
 
 
 
@@ -81,7 +81,7 @@ The purpose is to identify incorrect assumptions, omissions, ambiguity, technica
 | B1-R1 | Test Plan | B1-R1-03 | Risk table does not include likelihood scoring. | Low | Rejected | B1 requires risks and mitigations. Impact × likelihood scoring is covered by the A10 QA strategy requirement. | Closed - No change |
 | B2-R1 | Gherkin acceptance scenarios | B2-R1-01 | Guest favourites scenario title implied that guest access is restricted, although the behavior remains unresolved in OQ-03. | Medium | Changed | Renamed the scenario to 'Observe guest favourite behavior'. The steps record the observed authentication requirement and response without assuming the expected outcome. | Closed - Wording corrected and verified |
 
-\## Review Principles
+## Review Principles
 
 
 
@@ -99,7 +99,7 @@ The purpose is to identify incorrect assumptions, omissions, ambiguity, technica
 
 
 
-\## Review Summary
+## Review Summary
 
 
 
