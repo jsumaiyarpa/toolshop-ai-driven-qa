@@ -1,5 +1,7 @@
 ﻿# Toolshop - Full AI-Driven QA Project
 
+[![Playwright QA Tests](https://github.com/jsumaiyarpa/toolshop-ai-driven-qa/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/jsumaiyarpa/toolshop-ai-driven-qa/actions/workflows/tests.yml)
+
 A comprehensive AI-assisted Quality Assurance project for the Toolshop web application, developed as part of Module 18 using Playwright automation and JavaScript.
 
 ## Project Information
