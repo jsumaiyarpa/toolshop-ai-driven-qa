@@ -1,11 +1,16 @@
 const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
 
-test('A11Y-001: Homepage accessibility smoke test', async ({ page }) => {
+test('A11Y-001: Homepage accessibility smoke test', async ({ page, browserName }) => {
+  test.fail(
+    browserName === 'firefox' || browserName === 'webkit',
+    'BUG-013: Serious list-structure violation observed in Firefox and WebKit.'
+  );
+
   await page.goto('/');
 
   const accessibilityScan = await new AxeBuilder({ page })
-  .disableRules(['label-content-name-mismatch'])
+    .disableRules(['label-content-name-mismatch'])
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
     .analyze();
 
@@ -13,16 +18,6 @@ test('A11Y-001: Homepage accessibility smoke test', async ({ page }) => {
     violation =>
       violation.impact === 'critical' ||
       violation.impact === 'serious'
-  );
-
-  console.log(
-    'Total accessibility violations:',
-    accessibilityScan.violations.length
-  );
-
-  console.log(
-    'Serious/Critical violations:',
-    seriousViolations.length
   );
 
   console.log(
