@@ -1,4 +1,4 @@
-# Test Execution Report
+﻿# Test Execution Report
 
 ## 1. Project Information
 
@@ -122,7 +122,7 @@ These results belong to an earlier execution stage and are retained as historica
 
 ## 4. Known Execution Issues
 
-### BUG-011 — Malformed Email Registration
+### BUG-011 â€” Malformed Email Registration
 
 - Test ID: TC-027
 - Endpoint: `POST /users/register`
@@ -131,9 +131,10 @@ These results belong to an earlier execution stage and are retained as historica
 
 The API accepts a malformed email address during registration instead of rejecting it with the expected validation response.
 
-### BUG-012 — Postcode Lookup Validation
+### BUG-012 â€” Postcode Lookup Validation
 
 - Test IDs: TC-140, TC-141, TC-142, TC-143
+- GitHub Issue: https://github.com/jsumaiyarpa/toolshop-ai-driven-qa/issues/2
 - Endpoint: `GET /postcode-lookup`
 - Expected: HTTP 422
 - Actual: HTTP 404
