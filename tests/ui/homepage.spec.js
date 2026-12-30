@@ -1,4 +1,5 @@
-﻿const { test, expect } = require('@playwright/test');
+﻿
+const { test, expect } = require('@playwright/test');
 const { HomePage } = require('../../src/pages/homePage');
 
 test.describe('Homepage UI Tests', () => {
@@ -31,36 +32,65 @@ test.describe('Homepage UI Tests', () => {
     expect(count).toBeGreaterThan(0);
   });
 
+
   test('should sort products by name in ascending order', async ({ page }) => {
     const home = new HomePage(page);
 
     await home.goto();
-    await page.locator('[data-test="sort"]').selectOption('name,asc');
 
-    const productNames = await page.locator('[data-test="product-name"]').allTextContents();
-    const actualNames = productNames.map(name => name.trim());
-    const sortedNames = [...actualNames].sort((a, b) => a.localeCompare(b));
-
-    expect(actualNames).toEqual(sortedNames);
-  });
-
-  test('should sort products by price from low to high', async ({ page }) => {
-    const initialProductsResponse = page.waitForResponse(response =>
+    // Wait for the exact name-sorting API request.
+    const productsResponse = page.waitForResponse(response =>
       response.url().includes('/products') &&
-      response.request().method() === 'GET' &&
+      response.request().method() === 'QUERY' &&
+      response.request().postData()?.includes('name,asc') &&
       response.status() === 200
     );
 
-    const home = new HomePage(page);
-    await home.goto();
+    await page.locator('[data-test="sort"]').selectOption('name,asc');
 
+    const response = await productsResponse;
+    const responseBody = await response.json();
+
+    const expectedNames = responseBody.data.map(product =>
+      product.name.trim()
+    );
+
+    const sortedNames = [...expectedNames].sort((a, b) =>
+      a.localeCompare(b)
+    );
+
+    // Verify that the API returns products in ascending name order.
+    expect(expectedNames).toEqual(sortedNames);
+
+    // Verify that the UI reflects the API response.
+    await expect.poll(async () => {
+      const names = await page
+        .locator('[data-test="product-name"]')
+        .allTextContents();
+
+      return names.map(name => name.trim());
+    }).toEqual(expectedNames);
+  });
+
+  test('should sort products by price from low to high', async ({ page }) => {
+    const home = new HomePage(page);
+
+    // Wait for the initial products request.
+    const initialProductsResponse = page.waitForResponse(response =>
+      response.url().includes('/products') &&
+      response.request().method() === 'QUERY' &&
+      response.status() === 200
+    );
+
+    await home.goto();
     await initialProductsResponse;
 
+    // Wait for the price ascending request.
     const productsResponse = page.waitForResponse(response =>
       response.url().includes('/products') &&
-      response.request().method() === 'GET' &&
-      response.request().postData()?.includes('"sort":"price,asc"') &&
-      response.status() === 200
+      response.request().method() === 'QUERY' &&
+      response.status() === 200 &&
+      response.request().postData()?.includes('price,asc')
     );
 
     await page.locator('[data-test="sort"]').selectOption('price,asc');
@@ -70,12 +100,12 @@ test.describe('Homepage UI Tests', () => {
 
     const expectedPrices = responseBody.data.map(product => product.price);
 
-    // Verify API returns ascending prices
+    // Verify API sorting.
     expect(expectedPrices).toEqual(
       [...expectedPrices].sort((a, b) => a - b)
     );
 
-    // Verify UI displays the API response correctly
+    // Verify UI reflects the API response.
     await expect.poll(async () => {
       return page.locator('[data-test="product-price"]').evaluateAll(
         elements => elements.map(el =>

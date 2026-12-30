@@ -19,32 +19,42 @@ The project applies AI-assisted techniques to requirements analysis, test design
 | Metric | Result |
 |---|---|
 | Browser Projects | Chromium, Firefox, WebKit |
-| Test Scenarios | 11 |
-| Total Executions | 33 |
-| Passed | 33 |
-| Failed | 0 |
-| Result | Passed |
+| Test Scenarios | 22 |
+| Total Executions | 66 |
+| Passed | 64 |
+| Failed | 2 |
+| Result | Two accessibility failures |
 
-All 11 UI test scenarios passed across the three configured browser projects.
+The latest full execution completed 66 UI test executions across three browser projects.
+
+The A11Y-001 accessibility smoke test passed in Chromium but failed in Firefox and WebKit. Both failures identified the same serious axe-core `list` violation: three `<ul>` elements directly contain `<fieldset>` elements instead of valid list items.
+
+The accessibility assertion remains strict. The issue is tracked as BUG-013.
+
+All homepage sorting tests passed across Chromium, Firefox, and WebKit.
 
 ### 2.2 API Automation
 
 | Metric | Result |
 |---|---|
-| Total Tests | 17 |
-| Passed | 16 |
-| Failed | 1 |
-| Result | One failure |
+| Total Tests | 32 |
+| Passed | 27 |
+| Failed | 5 |
+| Result | Five API failures |
 
-**Failed test:** TC-027 - Reject registration with malformed email.
+**Failed tests:**
 
-- Endpoint: `POST /users/register`
-- Observed response: HTTP 201
-- Expected response: HTTP 422
-- Defect: BUG-011
-- Tracking: GitHub Issue #1
+| Test Case | Observed Response | Expected Response | Defect |
+|---|---:|---:|---|
+| TC-027 | HTTP 201 | HTTP 422 | BUG-011 |
+| TC-140 | HTTP 404 | HTTP 422 | BUG-012 |
+| TC-141 | HTTP 404 | HTTP 422 | BUG-012 |
+| TC-142 | HTTP 404 | HTTP 422 | BUG-012 |
+| TC-143 | HTTP 404 | HTTP 422 | BUG-012 |
 
-The API currently accepts a malformed email during registration.
+TC-027 demonstrates that the registration API accepts a malformed email address.
+
+TC-140 through TC-143 demonstrate that the postcode lookup endpoint returns HTTP 404 instead of the documented HTTP 422 validation response for invalid requests.
 
 ### 2.3 Historical Execution Results
 
@@ -62,7 +72,7 @@ These results are historical and are not the latest execution results.
 
 ## 3. Defect Summary
 
-The defect inventory contains 11 recorded observations:
+The defect inventory contains 13 recorded observations: 11 UI/accessibility findings and 2 API findings.
 
 | Defect ID | Area | Summary |
 |---|---|---|
@@ -74,13 +84,13 @@ The defect inventory contains 11 recorded observations:
 | BUG-006 | Product details | Quantity controls failure |
 | BUG-007 | Home route | Incorrect page content |
 | BUG-008 | Favourites | Inconsistent favourite creation |
-| BUG-009 | Registration | Valid first name containing a space rejected |
+| BUG-009 | Registration | Valid first name rejected |
 | BUG-010 | Customer account | User dropdown displays data error |
 | BUG-011 | Registration API | Malformed email accepted with HTTP 201 |
+| BUG-012 | Postcode lookup API | Invalid requests return HTTP 404 instead of HTTP 422 |
+| BUG-013 | Accessibility | Invalid list structure containing direct fieldset children |
 
-Detailed observations are maintained in `docs/12-defect-summary.md`.
-
-The defects are recorded as open or not verified as fixed unless retest evidence establishes otherwise. Severity assessments remain provisional.
+Detailed observations, reproduction steps, evidence, severity, and GitHub issue links are maintained in `docs/12-defect-summary.md`.
 
 ## 4. AI-Assisted QA Reflections
 
@@ -110,12 +120,13 @@ The earlier intermittent failures show that an automation failure is not automat
 |---|---|
 | SRS P1 inventory | 47 identified requirements |
 | Feature inventory | 47 of 47 P1 requirement tags matched |
-| Test case inventory | 130 cases |
-| P1 test cases | 82 |
+| Test case inventory | 144 cases |
+| P1 test cases | 86 |
 | P1 requirement test coverage | Four P1 requirements lack corresponding P1-priority test cases |
-| UI automation | 33 of 33 executions passed |
-| API automation | 16 passed, 1 failed |
-| Defect inventory | 11 recorded observations |
+| UI automation | 64 passed, 2 failed out of 66 executions |
+| API automation | 27 passed, 5 failed out of 32 tests |
+| Full test suite | 91 passed, 7 failed out of 98 tests |
+| Defect inventory | 13 recorded observations |
 | RTM | Documented in `docs/13-traceability.md` |
 | Demo video | Not yet recorded |
 | AI usage and review logs | Require final completion verification |
@@ -124,8 +135,14 @@ The RTM documents the remaining requirement-to-test and automation mapping gaps.
 
 ## 6. Overall Assessment
 
-The latest UI automation execution passed across Chromium, Firefox, and WebKit. API automation identified one outstanding registration validation failure, tracked as BUG-011.
+The latest full Playwright execution completed 98 tests across Chromium, Firefox, WebKit, and API projects.
 
-The project has documented exploratory findings, automated execution evidence, requirement traceability, and AI-assisted QA reflections.
+A total of 91 tests passed and 7 failed.
 
-**Overall status: In progress - final documentation and demo deliverables remain.**
+The two UI failures were accessibility violations detected in Firefox and WebKit. The five API failures exposed registration email validation and postcode lookup validation issues. These findings are documented as BUG-011, BUG-012, and BUG-013.
+
+The homepage sorting tests passed across all three browser projects. No assertions were weakened to obtain passing results.
+
+The project includes exploratory defect findings, automated test execution evidence, requirement traceability, GitHub issue tracking, and AI-assisted QA reflections.
+
+**Overall status: In progress - outstanding defects and final documentation/demo deliverables remain.**

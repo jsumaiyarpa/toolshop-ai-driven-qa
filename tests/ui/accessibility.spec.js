@@ -1,12 +1,8 @@
-﻿const { test, expect } = require('@playwright/test');
+﻿
+const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
 
-test('A11Y-001: Homepage accessibility smoke test', async ({ page, browserName }) => {
-  test.fail(
-    browserName === 'chromium',
-    'BUG-013: Critical meta-refresh accessibility finding observed on Chromium.'
-  );
-
+test('A11Y-001: Homepage accessibility smoke test', async ({ page }) => {
   await page.goto('/');
 
   const accessibilityScan = await new AxeBuilder({ page })

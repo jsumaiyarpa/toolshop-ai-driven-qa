@@ -1,4 +1,4 @@
-﻿# Requirements Traceability Matrix (RTM)
+# Requirements Traceability Matrix (RTM)
 
 ## 1. Purpose
 
@@ -22,7 +22,7 @@ The following project artifacts were used to prepare this matrix:
 | API Automation | `tests/api/` | Automated API test references |
 | UI Automation | `tests/ui/` | Automated UI scenarios |
 | Defect Summary | `docs/12-defect-summary.md` | Recorded defects |
-| GitHub Issue | GitHub Issues #1 and #2 | Tracking for BUG-011 and BUG-012 |
+| GitHub Issues | GitHub Issues #1–#13 | Defect tracking for BUG-001 through BUG-013 |
 
 ### 2.1 Verified Inventory Counts
 
@@ -33,13 +33,13 @@ The following project artifacts were used to prepare this matrix:
 | P1 requirements in SRS | 47 |
 | Unique SRS IDs referenced by P1 test cases | 46 |
 | P1 feature tags | 47 |
-| Documented defects | 11 |
-| UI test executions across three browsers | 33 |
-| API test executions | 17 |
-| Passed API executions | 16 |
-| Failed API executions | 1 |
+| Documented defects | 13 |
+| Unique UI scenarios in latest local test inventory | 22 |
+| UI test executions across three browsers | 66 |
+| API test cases in latest local test inventory | 32 |
+| Total discovered automated test executions | 98 |
 
-**Requirement count clarification:** The SRS extraction identifies 47 P1 requirements. An earlier handoff note stated 46. This RTM uses the verified SRS count of 47.
+**Execution clarification:** The 98 figure represents discovered test executions, not 98 passing tests. Actual execution outcomes must be reported separately using the relevant Playwright run results.
 
 ## 3. SRS P1 Requirement Inventory
 
@@ -129,49 +129,64 @@ TC-107 uses a temporary product for the update test and includes cleanup logic.
 
 ### 6.3 Automation Mapping Limitations
 
-- API-02 and API-03 have requirement references in test names but no explicit CSV test case IDs in the source comments.
-- The API automation source comments identify TC-101 and TC-102 as P1, while the CSV records identify them as P2.
-- `tests/api/brands.spec.js` contains no matching TC, API, FR, or NFR references in the inspected source.
-- This section documents only mappings explicitly found in the inspected API test source files. It does not claim that unlisted requirements are automated.
+- API-02 and API-03 have requirement references in their automated test names, but their corresponding CSV test case IDs are not explicitly identified in the automation source comments.
+- The API automation source comments identify TC-101 and TC-102 as P1, while the CSV records identify them as P2. This is a priority inconsistency that requires review.
+- `tests/api/brands.spec.js` contains an automated brand retrieval test without an explicit TC-ID or SRS-ID reference.
+- TC-140 through TC-144 are associated with API-13 in the test case inventory. These tests cover postcode lookup validation and valid-input behavior.
+- This section documents only mappings supported by the inspected automation source files. It does not claim that unlisted requirements are automated.
 
 ## 7. UI Automated Test Traceability
 
-The UI automation suite contains the following test scenarios:
+The latest local UI test inventory contains 22 unique scenarios across seven UI test files.
+
+| Metric | Verified Count |
+|---|---:|
+| UI test files | 7 |
+| Unique UI scenarios | 22 |
+| Configured browser projects | 3 (Chromium, Firefox, WebKit) |
+| Potential UI test executions | 66 |
+
+The latest local UI test inventory contains 22 unique scenarios across seven UI test files.
 
 | Test File | Test Scenarios | Scenario Count |
 |---|---|---:|
-| `tests/ui/homepage.spec.js` | Page loading, navigation links, product listings | 3 |
-| `tests/ui/login.spec.js` | Login form and fields, empty validation, invalid credentials | 3 |
-| `tests/ui/register.spec.js` | Registration form and fields, required-field validation | 2 |
-| `tests/ui/product-details.spec.js` | Product information, quantity interaction, add-to-cart interaction | 3 |
-| **Total** | | **11** |
+| `tests/ui/homepage.spec.js` | Homepage loading, navigation, product listing, and sorting | 5 |
+| `tests/ui/login.spec.js` | Login form, required-field validation, and invalid credentials | 3 |
+| `tests/ui/register.spec.js` | Registration form, field validation, and country selection | 5 |
+| `tests/ui/product-details.spec.js` | Product information, quantity controls, and cart interaction | 4 |
+| `tests/ui/search.spec.js` | Matching search, search reset, and no-result search | 3 |
+| `tests/ui/guest-checkout.spec.js` | Guest checkout flow up to payment selection | 1 |
+| `tests/ui/accessibility.spec.js` | Homepage accessibility smoke test | 1 |
+| **Total** | | **22** |
 
-The UI test source files do not currently contain explicit TC-ID or SRS-ID references. Therefore, the scenarios are documented by test file and behavior rather than assigned unverified test case mappings.
+The UI test suite is configured to execute against three browser projects: Chromium, Firefox, and WebKit. This results in 66 potential UI test executions.
+
+The UI test source files do not consistently contain explicit CSV test case IDs and SRS requirement references. Therefore, scenario counts should not be interpreted as complete requirement-level traceability.
+
+The 66 figure represents potential executions based on the discovered test inventory, not the number of successfully passed tests.
 
 ## 8. Execution Evidence and Results
 
 ### 8.1 UI Automation
 
-| Execution Scope | Result |
-|---|---:|
-| Chromium | Passed |
-| Firefox | Passed |
-| WebKit | Passed |
-| Total executions | 33 passed |
+The latest local test inventory contains 22 UI scenarios configured for three browser projects, resulting in 66 potential UI test executions.
 
-The 11 UI scenarios were executed across three browser projects, resulting in 33 passing test executions.
+The following targeted execution results were recorded on 2026-12-31:
+
+| Execution Scope | Result |
+|---|---|
+| Homepage UI - Chromium | 5 passed |
+| Accessibility - Chromium | Passed; no violations reported |
+| Accessibility - Firefox | Failed; serious axe-core list violation |
+| Accessibility - WebKit | Failed; same serious axe-core list violation |
+
+The Firefox and WebKit failures are associated with BUG-013. The failure must not be treated as a successful cross-browser accessibility result.
 
 ### 8.2 API Automation
 
-| Metric | Result |
-|---|---:|
-| Total test executions | 17 |
-| Passed | 16 |
-| Failed | 1 |
-| Failed test | TC-027 |
-| Overall result | 16/17 passed |
+The latest local test inventory contains 32 API test cases.
 
-TC-027 failed because the registration API accepted a malformed email address.
+TC-027 was observed failing because the registration API accepted a malformed email address.
 
 **Observed:** HTTP 201
 **Expected:** HTTP 422
@@ -179,32 +194,35 @@ TC-027 failed because the registration API accepted a malformed email address.
 
 The failed test is recorded as BUG-011.
 
+TC-140 through TC-143 were also observed failing because the postcode lookup endpoint returned HTTP 404 instead of the expected HTTP 422. TC-144 is the valid-input positive control.
+
+These findings are recorded as BUG-012.
+
+**Execution reporting note:** The test inventory count and targeted execution results above should not be combined into an overall pass percentage. A new complete Playwright run is required before reporting a final suite-wide pass/fail count.
+
 ## 9. Defect Traceability
 
-The defect summary records 11 observed defects. Only BUG-011 currently has an explicit automated test case and SRS requirement mapping in the inspected project artifacts.
+The defect summary records 13 findings: 11 UI findings and 2 API findings. All 13 findings have verified GitHub issues.
 
-| Defect ID | Area | Test Case Reference | SRS Reference | Tracking Status |
+| Defect ID | Area | Test Case Reference | SRS Reference | GitHub Tracking |
 |---|---|---|---|---|
-| BUG-001 | Guest/customer header | Not documented | Not documented | Issue URL placeholder |
-| BUG-002 | Guest/customer header | Not documented | Not documented | Issue URL placeholder |
-| BUG-003 | Product catalogue | Not documented | Not documented | Issue URL placeholder |
-| BUG-004 | Product catalogue | Not documented | Not documented | Issue URL placeholder |
-| BUG-005 | Product details | Not documented | Not documented | Issue URL placeholder |
-| BUG-006 | Product details | Not documented | Not documented | Issue URL placeholder |
-| BUG-007 | Home route | Not documented | Not documented | Issue URL placeholder |
-| BUG-008 | Favourites | Not documented | Not documented | Issue URL placeholder |
-| BUG-009 | Registration | Not documented | Not documented | Issue URL placeholder |
-| BUG-010 | Customer account dropdown | Not documented | Not documented | Issue URL placeholder |
-| BUG-011 | Registration API | TC-027 | API-01 | GitHub Issue #1 |
-| BUG-012 | Postcode Lookup API | TC-140 to TC-143 | API-10 | GitHub Issue #2 |
+| BUG-001 | Guest/customer header | Not documented | Not documented | [Issue #3](https://github.com/jsumaiyarpa/toolshop-ai-driven-qa/issues/3) |
+| BUG-002 | Guest/customer header | Not documented | Not documented | [Issue #4](https://github.com/jsumaiyarpa/toolshop-ai-driven-qa/issues/4) |
+| BUG-003 | Product catalogue | Not documented | Not documented | [Issue #5](https://github.com/jsumaiyarpa/toolshop-ai-driven-qa/issues/5) |
+| BUG-004 | Product catalogue | Not documented | Not documented | [Issue #6](https://github.com/jsumaiyarpa/toolshop-ai-driven-qa/issues/6) |
+| BUG-005 | Product details | Not documented | Not documented | [Issue #7](https://github.com/jsumaiyarpa/toolshop-ai-driven-qa/issues/7) |
+| BUG-006 | Product details | Not documented | Not documented | [Issue #8](https://github.com/jsumaiyarpa/toolshop-ai-driven-qa/issues/8) |
+| BUG-007 | Home route | Not documented | Not documented | [Issue #9](https://github.com/jsumaiyarpa/toolshop-ai-driven-qa/issues/9) |
+| BUG-008 | Favourites | Not documented | Not documented | [Issue #10](https://github.com/jsumaiyarpa/toolshop-ai-driven-qa/issues/10) |
+| BUG-009 | Registration | Not documented | Not documented | [Issue #11](https://github.com/jsumaiyarpa/toolshop-ai-driven-qa/issues/11) |
+| BUG-010 | Customer account dropdown | Not documented | Not documented | [Issue #12](https://github.com/jsumaiyarpa/toolshop-ai-driven-qa/issues/12) |
+| BUG-011 | Registration API | TC-027 | API-01 | [Issue #1](https://github.com/jsumaiyarpa/toolshop-ai-driven-qa/issues/1) |
+| BUG-012 | Postcode Lookup API | TC-140 to TC-143 | API-13 | [Issue #2](https://github.com/jsumaiyarpa/toolshop-ai-driven-qa/issues/2) |
+| BUG-013 | Homepage accessibility | A11Y-001 | NFR-09 | [Issue #13](https://github.com/jsumaiyarpa/toolshop-ai-driven-qa/issues/13) |
 
-BUG-011 GitHub tracking:
-https://github.com/jsumaiyarpa/toolshop-ai-driven-qa/issues/1
+The defect-to-requirement and defect-to-test mappings are included only where supporting project evidence is available. Other mappings remain undocumented rather than being inferred from defect descriptions alone.
 
-BUG-012 GitHub tracking:
-https://github.com/jsumaiyarpa/toolshop-ai-driven-qa/issues/2
-
-The other defect-to-requirement mappings remain undocumented. No SRS or test case association is inferred from the defect description alone.
+All 13 GitHub issues are currently Open. Issue creation does not establish that a defect has been fixed or successfully retested.
 
 ## 10. Traceability Gaps and Inconsistencies
 
@@ -212,49 +230,48 @@ The following items remain unresolved:
 
 | ID | Gap / Inconsistency | Required Follow-up |
 |---|---|---|
-| GAP-01 | FR-37 has only a P2 test case (TC-096) | Add or identify a P1 test case |
-| GAP-02 | FR-38 has only a P2 test case (TC-097) | Add or identify a P1 test case |
-| GAP-03 | API-05 test cases TC-101 and TC-102 provide partial coverage and remain P2 | Review remaining documented filter and query-body coverage |
-| GAP-04 | NFR-10 has only a P2 test case (TC-118); browser support scope remains unconfirmed | Resolve OQ-10 and establish verified compatibility coverage |
-| GAP-05 | UI automation source files do not identify CSV test case IDs | Add explicit traceability references |
-| GAP-06 | API-02 and API-03 automated tests lack explicit CSV test case IDs | Identify and document their corresponding test cases |
-| GAP-07 | BUG-001 to BUG-010 lack verified SRS and test case mappings | Establish mappings where supporting evidence exists |
-| GAP-08 | BUG-001 to BUG-010 and BUG-013 still lack verified issue URLs; BUG-011 and BUG-012 are linked | Add verified issue and evidence references where available |
-| GAP-09 | Defect retest records are placeholders | Record retest outcomes only after actual retesting |
+| GAP-01 | FR-37 has only a P2 test case (TC-096) | Add or identify a P1 test case covering administrator order-management capabilities |
+| GAP-02 | FR-38 has only a P2 test case (TC-097) | Add or identify a P1 test case covering administrator user-management capabilities |
+| GAP-03 | API-05 test cases TC-101 and TC-102 are P2 in the CSV but P1 in automation comments | Resolve the priority inconsistency and review remaining filter/query coverage |
+| GAP-04 | NFR-10 has only a P2 test case (TC-118) | Establish verified cross-browser compatibility coverage against the approved browser support scope |
+| GAP-05 | UI automation source files do not consistently identify CSV test case IDs | Add explicit traceability references where applicable |
+| GAP-06 | API-02 and API-03 automated tests lack explicit CSV test case IDs in source comments | Identify and document their corresponding test cases |
+| GAP-07 | BUG-001 to BUG-010 have no verified automated test case mapping in the inspected source | Establish mappings where supporting evidence exists |
+| GAP-08 | BUG-013 has an automated accessibility test reference, but browser results differ | Correct the underlying accessibility issue and perform post-fix retesting |
+| GAP-09 | Defect retest records remain open | Record post-fix outcomes only after actual retesting |
 
 ## 11. Conclusion
 
 The project has a documented traceability foundation connecting the SRS, feature inventory, test case inventory, API automation, UI automation, execution results, and defect records.
 
-The feature inventory contains matching tags for all 47 identified P1 SRS requirements. The test case inventory contains 144 cases, including 86 P1 cases. UI automation achieved 33 passing executions across Chromium, Firefox, and WebKit. API automation achieved 16 passes and one failure, with TC-027 identifying the malformed-email validation defect tracked as BUG-011.
+The feature inventory contains matching tags for all 47 identified P1 SRS requirements. The test case inventory contains 144 cases, including 86 P1 cases. The latest local automated test inventory contains 22 UI scenarios configured across three browsers and 32 API test cases.
+
+Targeted UI execution on 2026-12-31 confirmed five passing homepage tests in Chromium. The accessibility smoke test passed in Chromium but failed in Firefox and WebKit due to a serious list-structure violation recorded as BUG-013.
+
+API execution evidence identified the malformed-email registration defect (BUG-011) and postcode lookup contract discrepancy (BUG-012).
 
 However, the RTM is not fully closed. Four P1 requirements do not have corresponding P1-priority test cases in the CSV, API-05 has a priority inconsistency, and some UI and defect mappings remain undocumented.
 
 These limitations are explicitly recorded rather than treated as completed traceability. The matrix should be updated when the relevant mappings, evidence, or retest results are verified.
 
-
 ## 12. Final P1 Coverage Gap Assessment
 
-The following four P1 requirements remain without verified P1 test coverage.
+The following four P1 requirements remain without verified P1-priority test coverage in the test case inventory.
 
-| Requirement ID | Existing Test Case(s) | Current Priority | Assessment | Status |
+| Requirement ID | Existing Test Case(s) | Current CSV Priority | Assessment | Status |
 |---|---|---|---|---|
-| FR-37 | TC-096 | P2 | Only verifies access to the admin order-management section. Order listing, filtering, and management actions are not verified. | Open - OQ-09 |
-| FR-38 | TC-097 | P2 | Only verifies access to the admin user-management section. User listing, management actions, and unauthorized access are not fully verified. | Open - OQ-09 |
-| API-05 | TC-101, TC-102 | P2 | Brand and category filters are covered, but complete documented filter and query-body coverage is not established. | Open - Partial Coverage |
-| NFR-10 | TC-118 | P2 | Chromium, Firefox, and WebKit are configured for UI execution, but dedicated compatibility coverage and verified browser results are not established. | Open - OQ-10 |
+| FR-37 | TC-096 | P2 | Existing test coverage does not establish full administrator order-management functionality. | Open - OQ-09 |
+| FR-38 | TC-097 | P2 | Existing test coverage does not establish full administrator user-management functionality. | Open - OQ-09 |
+| API-05 | TC-101, TC-102 | P2 | Brand and category filtering are covered, but complete documented filtering and query coverage is not established. | Open - Partial Coverage |
+| NFR-10 | TC-118 | P2 | Three browser projects are configured, but complete verified browser compatibility coverage is not established. | Open - OQ-10 |
 
 ### Assessment Decisions
 
 1. Existing test case priorities have not been changed solely to increase P1 coverage.
 2. TC-096 and TC-097 require clarification of administrator capabilities before additional tests can be defined.
-3. TC-101 and TC-102 provide partial API-05 coverage only.
+3. TC-101 and TC-102 provide partial API-05 coverage. Their priority inconsistency between the CSV and automation comments must be resolved.
 4. TC-118 remains P2 until browser support requirements and compatibility coverage are confirmed.
 5. OQ-09 and OQ-10 remain unresolved pending project-scope confirmation.
-6. These four requirements are excluded from the verified P1 coverage count until adequate test evidence is available.
+6. These four requirements are excluded from the verified P1 coverage count until adequate P1 test coverage and supporting execution evidence are available.
 
-**Final status:** P1 traceability is not 100%. Four P1 requirement gaps remain open.
-
-
-
-
+**Final status:** P1 traceability is not 100%. Four P1 requirement coverage gaps remain open.
