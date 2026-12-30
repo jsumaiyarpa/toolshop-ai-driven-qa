@@ -9,38 +9,40 @@ on:
 jobs:
   qa-suite:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     env:
-      BASE_URL: ${{ secrets.BASE_URL }}
-      API_BASE_URL: ${{ secrets.API_BASE_URL }}
+      BASE_URL: ${{ secrets.BASE_URL || 'https://practicesoftwaretesting.com' }}
+      API_BASE_URL: ${{ secrets.API_BASE_URL || 'https://api.practicesoftwaretesting.com' }}
       TEST_USERNAME: ${{ secrets.TEST_USERNAME }}
       TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
       ADMIN_USERNAME: ${{ secrets.ADMIN_USERNAME }}
       ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
 
-      - run: npm ci
+      - name: Install dependencies
+        run: npm ci
+
       - name: Diagnose target availability
         run: |
           node -e "
           const targets = [
-            ['BASE_URL', process.env.BASE_URL || 'https://practicesoftwaretesting.com'],
-            ['API_BASE_URL', process.env.API_BASE_URL || 'https://api.practicesoftwaretesting.com']
+            ['BASE_URL', process.env.BASE_URL],
+            ['API_BASE_URL', process.env.API_BASE_URL]
           ];
-
           (async () => {
             for (const [name, url] of targets) {
-              console.log(name + ' configured: ' + (process.env[name] ? 'YES' : 'NO'));
+              console.log(name + ': ' + url);
               try {
-                const response = await fetch(url, {
-                  signal: AbortSignal.timeout(20000)
-                });
+                const response = await fetch(url, { signal: AbortSignal.timeout(20000) });
                 console.log(name + ' HTTP status: ' + response.status);
               } catch (error) {
                 console.log(name + ' request error: ' + error.message);
@@ -49,14 +51,16 @@ jobs:
           })();
           "
 
-      - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium firefox webkit
 
-      - run: npx playwright test
+      - name: Run Playwright tests
+        run: npx playwright test --reporter=html,list
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload Playwright report
+        uses: actions/upload-artifact@v4
         if: always()
         with:
           name: playwright-report
           path: playwright-report/
           retention-days: 14
-
