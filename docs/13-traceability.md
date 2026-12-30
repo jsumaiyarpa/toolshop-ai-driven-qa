@@ -22,7 +22,7 @@ The following project artifacts were used to prepare this matrix:
 | API Automation | `tests/api/` | Automated API test references |
 | UI Automation | `tests/ui/` | Automated UI scenarios |
 | Defect Summary | `docs/12-defect-summary.md` | Recorded defects |
-| GitHub Issue | GitHub Issue #1 | Tracking for BUG-011 |
+| GitHub Issue | GitHub Issues #1 and #2 | Tracking for BUG-011 and BUG-012 |
 
 ### 2.1 Verified Inventory Counts
 
@@ -196,9 +196,13 @@ The defect summary records 11 observed defects. Only BUG-011 currently has an ex
 | BUG-009 | Registration | Not documented | Not documented | Issue URL placeholder |
 | BUG-010 | Customer account dropdown | Not documented | Not documented | Issue URL placeholder |
 | BUG-011 | Registration API | TC-027 | API-01 | GitHub Issue #1 |
+| BUG-012 | Postcode Lookup API | TC-140 to TC-143 | API-10 | GitHub Issue #2 |
 
 BUG-011 GitHub tracking:
 https://github.com/jsumaiyarpa/toolshop-ai-driven-qa/issues/1
+
+BUG-012 GitHub tracking:
+https://github.com/jsumaiyarpa/toolshop-ai-driven-qa/issues/2
 
 The other defect-to-requirement mappings remain undocumented. No SRS or test case association is inferred from the defect description alone.
 
@@ -215,7 +219,7 @@ The following items remain unresolved:
 | GAP-05 | UI automation source files do not identify CSV test case IDs | Add explicit traceability references |
 | GAP-06 | API-02 and API-03 automated tests lack explicit CSV test case IDs | Identify and document their corresponding test cases |
 | GAP-07 | BUG-001 to BUG-010 lack verified SRS and test case mappings | Establish mappings where supporting evidence exists |
-| GAP-08 | BUG-001 to BUG-011 issue URLs and evidence paths are not fully populated in the defect summary | Add verified issue and evidence references |
+| GAP-08 | BUG-001 to BUG-010 and BUG-013 still lack verified issue URLs; BUG-011 and BUG-012 are linked | Add verified issue and evidence references where available |
 | GAP-09 | Defect retest records are placeholders | Record retest outcomes only after actual retesting |
 
 ## 11. Conclusion
@@ -250,6 +254,7 @@ The following four P1 requirements remain without verified P1 test coverage.
 6. These four requirements are excluded from the verified P1 coverage count until adequate test evidence is available.
 
 **Final status:** P1 traceability is not 100%. Four P1 requirement gaps remain open.
+
 
 
 
