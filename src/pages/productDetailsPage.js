@@ -10,7 +10,7 @@ class ProductDetailsPage {
     this.addToCartButton = page.locator('[data-test="add-to-cart"]');
   }
 
-  async goto(productId = '01MB1SNC5BPQ4020994WTYVBNS') {
+  async goto(productId = '01MB3D5BXJ0E0EECVVPDQYAGHT') {
     await this.page.goto(`/product/${productId}`, {
       waitUntil: 'domcontentloaded'
     });
