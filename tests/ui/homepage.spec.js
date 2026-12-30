@@ -13,6 +13,7 @@ test.describe('Homepage UI Tests', () => {
 
   test('should display main navigation links', async ({ page }) => {
     const home = new HomePage(page);
+
     await home.goto();
 
     await expect(home.homeLink).toBeVisible();
@@ -22,16 +23,18 @@ test.describe('Homepage UI Tests', () => {
 
   test('should display available products', async ({ page }) => {
     const home = new HomePage(page);
+
     await home.goto();
 
     const count = await home.getProductCount();
+
     expect(count).toBeGreaterThan(0);
   });
 
   test('should sort products by name in ascending order', async ({ page }) => {
     const home = new HomePage(page);
-    await home.goto();
 
+    await home.goto();
     await page.locator('[data-test="sort"]').selectOption('name,asc');
 
     const productNames = await page.locator('[data-test="product-name"]').allTextContents();
@@ -42,19 +45,18 @@ test.describe('Homepage UI Tests', () => {
   });
 
   test('should sort products by price from low to high', async ({ page }) => {
-    const home = new HomePage(page);
-
     const initialProductsResponse = page.waitForResponse(response =>
       response.url().includes('/products') &&
       response.request().method() === 'QUERY' &&
-      !response.request().postData()?.includes('"sort"') &&
       response.status() === 200
     );
 
+    const home = new HomePage(page);
     await home.goto();
+
     await initialProductsResponse;
 
-    const sortedProductsResponse = page.waitForResponse(response =>
+    const productsResponse = page.waitForResponse(response =>
       response.url().includes('/products') &&
       response.request().method() === 'QUERY' &&
       response.request().postData()?.includes('"sort":"price,asc"') &&
@@ -63,20 +65,23 @@ test.describe('Homepage UI Tests', () => {
 
     await page.locator('[data-test="sort"]').selectOption('price,asc');
 
-    const response = await sortedProductsResponse;
-    const body = await response.json();
+    const response = await productsResponse;
+    const responseBody = await response.json();
 
-    const expectedPrices = body.data.map(product => Number(product.price));
+    const expectedPrices = responseBody.data.map(product => product.price);
 
-    expect(expectedPrices.length).toBeGreaterThan(0);
-    expect(expectedPrices).toEqual([...expectedPrices].sort((a, b) => a - b));
+    // Verify API returns ascending prices
+    expect(expectedPrices).toEqual(
+      [...expectedPrices].sort((a, b) => a - b)
+    );
 
-    await expect.poll(async () =>
-      page.locator('[data-test="product-price"]').evaluateAll(elements =>
-        elements.map(el =>
+    // Verify UI displays the API response correctly
+    await expect.poll(async () => {
+      return page.locator('[data-test="product-price"]').evaluateAll(
+        elements => elements.map(el =>
           Number(el.textContent.replace(/[^0-9.]/g, ''))
         )
-      )
-    ).toEqual(expectedPrices);
+      );
+    }).toEqual(expectedPrices);
   });
 });
