@@ -28,8 +28,8 @@ The following project artifacts were used to prepare this matrix:
 
 | Metric | Verified Count |
 |---|---:|
-| Total test cases in CSV | 130 |
-| P1 test cases in CSV | 82 |
+| Total test cases in CSV | 144 |
+| P1 test cases in CSV | 86 |
 | P1 requirements in SRS | 47 |
 | Unique SRS IDs referenced by P1 test cases | 46 |
 | P1 feature tags | 47 |
@@ -68,7 +68,7 @@ This confirms ID-level requirement-to-feature traceability. It does not independ
 
 ## 5. Requirement-to-Test Case Traceability
 
-The test case inventory contains 130 test cases, including 82 P1 test cases.
+The test case inventory contains 144 test cases, including 86 P1 test cases.
 
 The P1 test case records reference 46 unique SRS IDs. Comparing these IDs against the 47 P1 SRS requirements identifies four requirements without a corresponding P1 test case in the CSV:
 
@@ -210,8 +210,8 @@ The following items remain unresolved:
 |---|---|---|
 | GAP-01 | FR-37 has only a P2 test case (TC-096) | Add or identify a P1 test case |
 | GAP-02 | FR-38 has only a P2 test case (TC-097) | Add or identify a P1 test case |
-| GAP-03 | API-05 test cases are P2 in CSV but P1 in automation comments | Reconcile the test case priority records |
-| GAP-04 | NFR-10 has only a P2 test case (TC-118) | Add or identify a P1 cross-browser test case |
+| GAP-03 | API-05 test cases TC-101 and TC-102 provide partial coverage and remain P2 | Review remaining documented filter and query-body coverage |
+| GAP-04 | NFR-10 has only a P2 test case (TC-118); browser support scope remains unconfirmed | Resolve OQ-10 and establish verified compatibility coverage |
 | GAP-05 | UI automation source files do not identify CSV test case IDs | Add explicit traceability references |
 | GAP-06 | API-02 and API-03 automated tests lack explicit CSV test case IDs | Identify and document their corresponding test cases |
 | GAP-07 | BUG-001 to BUG-010 lack verified SRS and test case mappings | Establish mappings where supporting evidence exists |
@@ -222,8 +222,34 @@ The following items remain unresolved:
 
 The project has a documented traceability foundation connecting the SRS, feature inventory, test case inventory, API automation, UI automation, execution results, and defect records.
 
-The feature inventory contains matching tags for all 47 identified P1 SRS requirements. The test case inventory contains 130 cases, including 82 P1 cases. UI automation achieved 33 passing executions across Chromium, Firefox, and WebKit. API automation achieved 16 passes and one failure, with TC-027 identifying the malformed-email validation defect tracked as BUG-011.
+The feature inventory contains matching tags for all 47 identified P1 SRS requirements. The test case inventory contains 144 cases, including 86 P1 cases. UI automation achieved 33 passing executions across Chromium, Firefox, and WebKit. API automation achieved 16 passes and one failure, with TC-027 identifying the malformed-email validation defect tracked as BUG-011.
 
 However, the RTM is not fully closed. Four P1 requirements do not have corresponding P1-priority test cases in the CSV, API-05 has a priority inconsistency, and some UI and defect mappings remain undocumented.
 
 These limitations are explicitly recorded rather than treated as completed traceability. The matrix should be updated when the relevant mappings, evidence, or retest results are verified.
+
+
+## 12. Final P1 Coverage Gap Assessment
+
+The following four P1 requirements remain without verified P1 test coverage.
+
+| Requirement ID | Existing Test Case(s) | Current Priority | Assessment | Status |
+|---|---|---|---|---|
+| FR-37 | TC-096 | P2 | Only verifies access to the admin order-management section. Order listing, filtering, and management actions are not verified. | Open - OQ-09 |
+| FR-38 | TC-097 | P2 | Only verifies access to the admin user-management section. User listing, management actions, and unauthorized access are not fully verified. | Open - OQ-09 |
+| API-05 | TC-101, TC-102 | P2 | Brand and category filters are covered, but complete documented filter and query-body coverage is not established. | Open - Partial Coverage |
+| NFR-10 | TC-118 | P2 | Chromium, Firefox, and WebKit are configured for UI execution, but dedicated compatibility coverage and verified browser results are not established. | Open - OQ-10 |
+
+### Assessment Decisions
+
+1. Existing test case priorities have not been changed solely to increase P1 coverage.
+2. TC-096 and TC-097 require clarification of administrator capabilities before additional tests can be defined.
+3. TC-101 and TC-102 provide partial API-05 coverage only.
+4. TC-118 remains P2 until browser support requirements and compatibility coverage are confirmed.
+5. OQ-09 and OQ-10 remain unresolved pending project-scope confirmation.
+6. These four requirements are excluded from the verified P1 coverage count until adequate test evidence is available.
+
+**Final status:** P1 traceability is not 100%. Four P1 requirement gaps remain open.
+
+
+
