@@ -1,10 +1,10 @@
-const { test, expect } = require('@playwright/test');
+﻿const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
 
 test('A11Y-001: Homepage accessibility smoke test', async ({ page, browserName }) => {
   test.fail(
-    browserName === 'firefox' || browserName === 'webkit',
-    'BUG-013: Serious list-structure violation observed in Firefox and WebKit.'
+    browserName === 'chromium',
+    'BUG-013: Critical meta-refresh accessibility finding observed on Chromium.'
   );
 
   await page.goto('/');

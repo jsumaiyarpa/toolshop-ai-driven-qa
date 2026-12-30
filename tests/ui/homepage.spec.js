@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+﻿const { test, expect } = require('@playwright/test');
 const { HomePage } = require('../../src/pages/homePage');
 
 test.describe('Homepage UI Tests', () => {
@@ -47,7 +47,7 @@ test.describe('Homepage UI Tests', () => {
   test('should sort products by price from low to high', async ({ page }) => {
     const initialProductsResponse = page.waitForResponse(response =>
       response.url().includes('/products') &&
-      response.request().method() === 'QUERY' &&
+      response.request().method() === 'GET' &&
       response.status() === 200
     );
 
@@ -58,7 +58,7 @@ test.describe('Homepage UI Tests', () => {
 
     const productsResponse = page.waitForResponse(response =>
       response.url().includes('/products') &&
-      response.request().method() === 'QUERY' &&
+      response.request().method() === 'GET' &&
       response.request().postData()?.includes('"sort":"price,asc"') &&
       response.status() === 200
     );
