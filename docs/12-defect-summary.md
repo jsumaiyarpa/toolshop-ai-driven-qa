@@ -25,6 +25,8 @@ Verified GitHub Issue URLs are provided where available. BUG-011 is linked to it
 | BUG-009 | Registration | A valid first name containing a space, such as "Sumaiya Jannat", is rejected with "Invalid character." | Major | `Not created / not verified` |
 | BUG-010 | Customer account dropdown | The user dropdown displays "User Data not found". | Major | `Not created / not verified` |
 | BUG-011 | Registration API | `POST /users/register` returns HTTP 201 for a malformed email instead of the expected HTTP 422. | Major | https://github.com/jsumaiyarpa/toolshop-ai-driven-qa/issues/1 |
+| BUG-012 | Postcode Lookup API | Four invalid-input requests return HTTP 404 instead of documented HTTP 422. | Medium (P2) | `Not created / not verified` |
+| BUG-013 | Homepage accessibility | Firefox and WebKit report a serious list-structure violation in the homepage markup. | Major (P2, provisional) | `Not created / not verified` |
 
 **Severity values above are provisional triage assessments.** Confirm them against the team's severity definitions before final submission.
 
@@ -133,9 +135,20 @@ Verified GitHub Issue URLs are provided where available. BUG-011 is linked to it
 - **Severity / Priority:** Medium / P2 (provisional).
 - **Issue:** `Not created / not verified`
 
+### BUG-013 - Homepage Accessibility List Structure Violation
+
+- **Actual view:** Homepage.
+- **Observed behavior:** The axe-core accessibility scan reports a serious `list` violation in Firefox and WebKit. The affected markup contains `fieldset` elements directly inside `ul` elements, instead of permitted list children.
+- **Browser scope:** Reproduced in Firefox and WebKit. Not reproduced in Chromium during the same test investigation.
+- **Expected behavior:** A `ul` element should contain permitted direct children, such as `li`, `script`, or `template`. The selected accessibility smoke-test pages should have zero serious or critical automated accessibility violations, as specified by NFR-09.
+- **Automation reference:** A11Y-001 (`tests/ui/accessibility.spec.js`).
+- **Evidence:** Playwright axe-core execution output from 2026-12-30. The reported selectors include `.checkbox:nth-child(2) > ul > fieldset`, `.checkbox:nth-child(3) > ul > fieldset`, and `.checkbox:nth-child(4) > ul > fieldset`.
+- **Status:** Open; browser-specific violation observed. Fix not verified.
+- **Severity / Priority:** Major / P2 (provisional).
+- **Issue:** `Not created / not verified`
 ## 4. Summary
 
-A total of 12 observed findings are recorded: 10 exploratory UI defects and 2 API findings.
+A total of 13 observed findings are recorded: 11 UI findings and 2 API findings.
 
 These are exploratory-testing observations and an API automation finding. They should not all be described as independently reproduced or fixed unless supporting evidence exists.
 
@@ -159,6 +172,7 @@ No completed retest has been verified for the defects listed below. Results are 
 | BUG-010 | N/A | Not retested | Not available |
 | BUG-011 | N/A | Not retested | Not available |
 | BUG-012 | N/A | Not retested | Automated API test results available; fix not verified |
+
 
 
 
