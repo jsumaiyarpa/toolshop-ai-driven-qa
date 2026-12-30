@@ -25,7 +25,7 @@ Verified GitHub Issue URLs are provided where available. BUG-011 is linked to it
 | BUG-009 | Registration | A valid first name containing a space, such as "Sumaiya Jannat", is rejected with "Invalid character." | Major | `Not created / not verified` |
 | BUG-010 | Customer account dropdown | The user dropdown displays "User Data not found". | Major | `Not created / not verified` |
 | BUG-011 | Registration API | `POST /users/register` returns HTTP 201 for a malformed email instead of the expected HTTP 422. | Major | https://github.com/jsumaiyarpa/toolshop-ai-driven-qa/issues/1 |
-| BUG-012 | Postcode Lookup API | Four invalid-input requests return HTTP 404 instead of documented HTTP 422. | Medium (P2) | `Not created / not verified` |
+| BUG-012 | Postcode Lookup API | Four invalid-input requests return HTTP 404 instead of documented HTTP 422. | Medium (P2) | https://github.com/jsumaiyarpa/toolshop-ai-driven-qa/issues/2 |
 | BUG-013 | Homepage accessibility | Firefox and WebKit report a serious list-structure violation in the homepage markup. | Major (P2, provisional) | `Not created / not verified` |
 
 **Severity values above are provisional triage assessments.** Confirm them against the team's severity definitions before final submission.
@@ -133,7 +133,7 @@ Verified GitHub Issue URLs are provided where available. BUG-011 is linked to it
 - **Evidence:** `tests/api/catalog-and-lookup.spec.js`.
 - **Status:** Open; contract discrepancy reproduced. Fix not verified.
 - **Severity / Priority:** Medium / P2 (provisional).
-- **Issue:** `Not created / not verified`
+- **Issue:** https://github.com/jsumaiyarpa/toolshop-ai-driven-qa/issues/2
 
 ### BUG-013 - Homepage Accessibility List Structure Violation
 
@@ -172,6 +172,7 @@ No completed retest has been verified for the defects listed below. Results are 
 | BUG-010 | N/A | Not retested | Not available |
 | BUG-011 | N/A | Not retested | Not available |
 | BUG-012 | N/A | Not retested | Automated API test results available; fix not verified |
+
 
 
 
