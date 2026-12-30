@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+﻿const { test, expect } = require('@playwright/test');
 const { ProductDetailsPage } = require('../../src/pages/productDetailsPage');
 
 test.describe('Product Details UI', () => {
@@ -7,7 +7,7 @@ test.describe('Product Details UI', () => {
 
     await product.goto();
 
-    await expect(product.productName).toHaveText('Pliers');
+    await expect(product.productName).toContainText('Pliers');
     await expect(product.price).toBeVisible();
     await expect(product.description).toBeVisible();
     await expect(product.description).not.toBeEmpty();

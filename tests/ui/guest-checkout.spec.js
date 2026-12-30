@@ -1,10 +1,17 @@
-const { test, expect } = require('@playwright/test');
+﻿const { test, expect } = require('@playwright/test');
 
 test('Guest user can complete checkout flow up to payment selection', async ({ page }) => {
   const email = `qa.guest.${Date.now()}@example.com`;
+  const apiBase = process.env.API_BASE_URL || 'https://api.practicesoftwaretesting.com';
 
-  // 1. Open product
-  await page.goto('/product/01MB3D5BXJ0E0EECVVPDQYAGHT');
+  // 1. Open a valid live product
+  const productsRes = await page.request.get(`${apiBase}/products?page=1`);
+  let productId = '01MB3D5BXJ0E0EECVVPDQYAGHT';
+  if (productsRes.ok()) {
+    const productsJson = await productsRes.json();
+    productId = (productsJson.data && productsJson.data[0] && productsJson.data[0].id) || productId;
+  }
+  await page.goto(`/product/${productId}`, { waitUntil: 'domcontentloaded' });
 
   // 2. Add product to cart
   await page.locator('[data-test="add-to-cart"]').click();
